@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta name="dr-build-sha" content="c87660ece299a8a6276d1677ae62d8a0bb66e570" />
+  <script>
+(function(){try{
+var p=window.location&&window.location.protocol;
+if(p!=="http:"&&p!=="https:")return;
+if(typeof window.fetch!=="function")return;
+var m=document.querySelector&&document.querySelector('meta[name="dr-build-sha"]');
+var pageSha=m?(m.getAttribute("content")||"").trim():"";
+if(!pageSha)return;
+function decideReload(opts) {
+  if (!opts) return null;
+  var pageSha = typeof opts.pageSha === 'string' ? opts.pageSha.trim() : '';
+  var remoteSha = typeof opts.remoteSha === 'string' ? opts.remoteSha.trim() : '';
+  if (!remoteSha || remoteSha === pageSha) return null;
+  var gameNotFound = !!opts.gameNotFound;
+  if (!gameNotFound) {
+    if (opts.canReload !== undefined && !opts.canReload) return null;
+    if (typeof opts.downloadProgress === 'number' && opts.downloadProgress >= 0.25) return null;
+  }
+  if (opts.alreadyTried) return null;
+  var rawUrl = typeof opts.url === 'string' ? opts.url : '';
+  if (!rawUrl) return null;
+  var tag = remoteSha.slice(0, 12);
+  if (!tag) return null;
+  var hashIdx = rawUrl.indexOf('#');
+  var beforeHash = hashIdx === -1 ? rawUrl : rawUrl.slice(0, hashIdx);
+  var hashPart = hashIdx === -1 ? '' : rawUrl.slice(hashIdx);
+  var queryIdx = beforeHash.indexOf('?');
+  var basePart = queryIdx === -1 ? beforeHash : beforeHash.slice(0, queryIdx);
+  var queryPart = queryIdx === -1 ? '' : beforeHash.slice(queryIdx + 1);
+  var parts = queryPart ? queryPart.split('&') : [];
+  var kept = [];
+  for (var i = 0; i < parts.length; i++) {
+    var pair = parts[i];
+    if (!pair) continue;
+    var eqIdx = pair.indexOf('=');
+    var rawKey = eqIdx === -1 ? pair : pair.slice(0, eqIdx);
+    var key = rawKey;
+    try { key = decodeURIComponent(rawKey.replace(/\+/g, ' ')); } catch (_e) {}
+    if (key === 'v') {
+      var rawVal = eqIdx === -1 ? '' : pair.slice(eqIdx + 1);
+      var val = rawVal;
+      try { val = decodeURIComponent(rawVal.replace(/\+/g, ' ')); } catch (_e2) {}
+      if (val === tag) return null;
+    } else {
+      kept.push(pair);
+    }
+  }
+  kept.push('v=' + encodeURIComponent(tag));
+  return basePart + '?' + kept.join('&') + hashPart;
+}
+var KEY="dr_fresh_reload_",busy=false,pending404=false;
+function tried(s){try{return !!(window.sessionStorage&&window.sessionStorage.getItem(KEY+s)==="1");}catch(e){return false;}}
+function mark(s){try{if(window.sessionStorage)window.sessionStorage.setItem(KEY+s,"1");}catch(e){}}
+function check(resume,from404){try{
+if(busy)return;
+if(resume&&(typeof window.__drCanAutoReload!=="function"||!window.__drCanAutoReload()))return;
+busy=true;
+var evaluated404=false;
+var ac=typeof AbortController==="function"?new AbortController():null;
+var tm=ac?setTimeout(function(){try{ac.abort();}catch(e){}},from404?10000:3000):null;
+var opt={cache:"no-store"};if(ac)opt.signal=ac.signal;
+window.fetch("version.json?t="+Date.now(),opt)
+.then(function(r){return r&&r.ok?r.json():null;})
+.then(function(d){
+if(!d||typeof d.sha!=="string")return;
+var rSha=d.sha.trim();if(!rSha)return;
+var ldr=window.__drLoader;
+var is404=!!(from404||(ldr&&ldr.notFound));
+if(is404)evaluated404=true;
+var dlProg=!resume&&ldr&&!ldr.done&&typeof ldr.progress==="number"?ldr.progress:undefined;
+var ok=typeof window.__drCanAutoReload==="function"?!!window.__drCanAutoReload():!resume;
+var next=decideReload({pageSha:pageSha,remoteSha:rSha,url:window.location.href,alreadyTried:tried(rSha),canReload:ok,downloadProgress:dlProg,gameNotFound:is404});
+if(next){window.__drReloading=true;if(ldr&&typeof ldr.abort==="function"){try{ldr.abort();}catch(e2){}}mark(rSha);window.location.replace(next);}
+})["catch"](function(){}).then(function(){if(tm)clearTimeout(tm);busy=false;if(pending404&&!evaluated404&&!window.__drReloading){pending404=false;check(false,true);}else{pending404=false;}});
+}catch(e){busy=false;}}
+window.__drOnGame404=function(){if(busy){pending404=true;return;}check(false,true);};
+check(false,false);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check(true,false);});
+window.addEventListener("pageshow",function(e){if(e&&e.persisted)check(true,false);});
+}catch(e){}})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<link id="favicon-link" rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpolygon%20points='32,2%2058,17%2058,47%2032,62%206,47%206,17'%20fill='%23cfd6df'/%3E%3Cpolygon%20points='32,6%2054,19%2054,45%2032,58%2010,45%2010,19'%20fill='%23a6f016'/%3E%3Cpolygon%20points='32,10%2050,21%2050,43%2032,54%2014,43%2014,21'%20fill='%230e1218'/%3E%3Cpath%20d='M16%2020%20L24%2020%20L29%2030%20L35%2020%20L42%2020%20L31%2036%20L29%2046%20L22%2046%20L24%2036%20Z'%20fill='%23b8ff2c'/%3E%3Cpath%20d='M36%2025%20L42%2025%20L50%2046%20L43%2046%20L41%2041%20L35%2041%20L33%2046%20L28%2046%20Z'%20fill='%239ee812'/%3E%3C/svg%3E" />
+<title>سرعة الصحراء — ياسين عادل | Desert Racer</title>
+<style>:root{--lime: #a8f016;--lime-bright: #ccff4d;--purple: #bf2cff;--purple-soft: rgba(191, 44, 255, .32);--gold: #f2be54;--gold-bright: #ffe094;--nitro: #2ca8ff;--danger: #ff3b3b;--panel-bg: rgba(11, 15, 22, .78);--panel-border: rgba(168, 240, 22, .34);--text-main: #f8f6f0;--text-dim: rgba(248, 246, 240, .74);--sat: env(safe-area-inset-top, 0px);--sab: env(safe-area-inset-bottom, 0px);--sal: env(safe-area-inset-left, 0px);--sar: env(safe-area-inset-right, 0px);--vv-height: 100dvh;--vv-top: 0px;--portrait-wheel-size: clamp(104px, 34vw, 156px);--portrait-wheel-zone-w: clamp(128px, 44vw, 196px);--portrait-wheel-zone-h: clamp(128px, 43vw, 190px);--portrait-action-w: clamp(56px, 18.5vw, 72px);--portrait-action-h: clamp(40px, 8.2dvh, 48px);--portrait-brake-w: clamp(56px, 18.5vw, 72px);--portrait-brake-h: clamp(68px, 14dvh, 84px);--portrait-gas-w: clamp(54px, 17.5vw, 68px);--portrait-gas-h: clamp(92px, 19.5dvh, 118px);--portrait-pedal-gap: clamp(6px, 2.4vw, 10px)}body.is-night{--panel-bg: rgba(8, 12, 24, .86);--panel-border: rgba(168, 240, 22, .5)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;background:#0d1016;color:var(--text-main);font-family:Segoe UI,Tahoma,Noto Sans Arabic,Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}#game-canvas{display:block;width:100%;height:100%;touch-action:none}.is-hidden{display:none!important}.ya-hex-frame{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;filter:drop-shadow(0 0 12px rgba(168,240,22,.45))}.ya-hex-frame img{display:block;width:100%;height:100%;object-fit:cover;background:#080a0f;clip-path:polygon(50% 1%,93% 25.5%,93% 74.5%,50% 99%,7% 74.5%,7% 25.5%)}.ya-hex-sm{width:52px;height:52px}.ya-hex-md{width:72px;height:72px}.ya-hex-lg{width:148px;height:148px}#loading-overlay{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#171e2c,#090c12)}.loading-text{font-size:1.05rem;font-weight:700;color:var(--lime-bright)}.loading-progress{width:min(260px,72vw)}.loading-progress-bar{width:100%;height:8px;border-radius:999px;background:#ffffff24;border:1px solid rgba(168,240,22,.28);overflow:hidden}.loading-progress-fill{width:0%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lime),var(--purple));transition:width .12s linear}.loading-slow-note{font-size:.9rem;font-weight:700;color:var(--gold-bright);text-align:center;padding:0 16px}.loading-retry-btn{border:2px solid var(--lime-bright);background:linear-gradient(135deg,#a8f0163d,#bf2cff42);color:#fff;font-family:inherit;font-size:.98rem;font-weight:800;padding:10px 28px;border-radius:999px;cursor:pointer;box-shadow:0 6px 20px #00000073}#splash-overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;cursor:pointer;background:radial-gradient(circle at 50% 42%,#161d2cf5,#080a10fa)}.splash-card{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:520px;position:relative}.splash-emblem-wrap{position:relative;display:flex;align-items:center;justify-content:center;padding:10px}.splash-flash-ring{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(168,240,22,.55) 0%,rgba(191,44,255,.35) 52%,transparent 72%);opacity:.45;pointer-events:none;animation:yaIdlePulse 2.4s ease-in-out infinite}#splash-overlay.is-flashing .splash-flash-ring{animation:yaNeonFlash .95s ease-out forwards}#splash-overlay.is-flashing .ya-hex-lg{filter:drop-shadow(0 0 28px rgba(168,240,22,.95)) drop-shadow(0 0 46px rgba(191,44,255,.85));transform:scale(1.07);transition:transform .25s ease-out,filter .25s ease-out}@keyframes yaIdlePulse{0%,to{transform:scale(.95);opacity:.38}50%{transform:scale(1.06);opacity:.68}}@keyframes yaNeonFlash{0%{transform:scale(.82);opacity:.4}28%{transform:scale(1.38);opacity:1}to{transform:scale(1.12);opacity:.55}}.splash-dev-ar{margin:0;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:var(--lime-bright);text-shadow:0 0 20px rgba(168,240,22,.45)}.splash-dev-en{margin:-6px 0 0;font-size:clamp(.88rem,2vw,1.08rem);font-weight:700;letter-spacing:.08em;color:#e4c6ff;direction:ltr}.splash-welcome-box{padding:12px 22px;border-radius:16px;background:#a8f0161f;border:1px solid rgba(168,240,22,.45);box-shadow:0 0 24px #bf2cff38}.splash-welcome-ar{margin:0;font-size:clamp(1.02rem,2.4vw,1.32rem);font-weight:800;color:#fff}.splash-welcome-en{margin:4px 0 0;font-size:.82rem;color:var(--text-dim);direction:ltr}.splash-cta{margin-top:6px;padding:11px 34px;border-radius:999px;border:2px solid var(--lime-bright);background:linear-gradient(135deg,#a8f01640,#bf2cff47);color:#fff;font-family:inherit;font-size:1.02rem;font-weight:800;cursor:pointer;box-shadow:0 6px 24px #00000080}#start-overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;padding:20px 28px;pointer-events:none;background:linear-gradient(180deg,#090c12a8,#090c1200 32%,#090c120f,#090c12d6)}.brand-header{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:auto}.brand-title-row{display:flex;align-items:center;justify-content:center;gap:14px}.brand-title{margin:0;font-size:clamp(1.9rem,4.8vw,3.4rem);font-weight:900;letter-spacing:.02em;background:linear-gradient(180deg,#fff,#c8ff4a 62%,#7cc408);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 16px rgba(0,0,0,.7))}.brand-sub{margin:0;font-size:clamp(.84rem,1.6vw,1.05rem);color:#f2f5fce0;text-shadow:0 2px 10px rgba(0,0,0,.78)}.player-greeting-bar{display:inline-flex;align-items:center;gap:10px;padding:5px 14px;border-radius:999px;background:var(--panel-bg);border:1px solid var(--panel-border);backdrop-filter:blur(8px);font-size:.9rem;font-weight:700}#menu-player-greeting{color:var(--lime-bright)}.btn-inline-edit{border:1px solid rgba(191,44,255,.55);background:#bf2cff2e;color:#f3dbff;font-family:inherit;font-size:.76rem;font-weight:700;padding:4px 11px;border-radius:999px;cursor:pointer}.btn-inline-edit:hover{background:#bf2cff5c}.start-footer{display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:auto}.menu-buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}#btn-start{border:2px solid var(--lime-bright);background:linear-gradient(135deg,#2b6e08,#163d06 60%,#2d0b44);color:#fff;font-family:inherit;font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:800;padding:12px 42px;border-radius:999px;cursor:pointer;box-shadow:0 10px 28px #0000008c,0 0 22px #a8f0164d;transition:transform .14s,filter .14s}#btn-start:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.12)}#btn-online{border:2px solid rgba(191,44,255,.85);background:linear-gradient(135deg,#7212aae0,#221242f0);color:#fff;font-family:inherit;font-size:clamp(.98rem,2vw,1.18rem);font-weight:800;padding:11px 28px;border-radius:999px;cursor:pointer;box-shadow:0 8px 22px #0000007a,0 0 18px #bf2cff47;transition:transform .14s,filter .14s}#btn-online:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.12)}.online-divider{display:flex;align-items:center;gap:10px;color:var(--text-dim);font-size:.8rem;margin:2px 0}.online-divider:before,.online-divider:after{content:"";flex:1;height:1px;background:#ffffff24}.online-join-row{display:flex;gap:8px;align-items:stretch}.online-join-row .modal-btn{width:auto;flex:0 0 auto}.code-input-box{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--panel-border);background:#080b12e0;color:var(--lime-bright);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:900;letter-spacing:.28em;text-align:center;text-transform:uppercase;direction:ltr;user-select:text;-webkit-user-select:text}.lobby-code-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:#a8f0161a;border:1px solid rgba(168,240,22,.45)}#lobby-room-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(1.45rem,5vw,1.95rem);font-weight:900;letter-spacing:.26em;color:var(--lime-bright);direction:ltr}.lobby-players-list{display:flex;flex-direction:column;gap:6px}.lobby-player-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border-radius:10px;background:#ffffff0f;border:1px solid rgba(255,255,255,.09);font-size:.9rem;font-weight:700}.lobby-player-row.is-self{border-color:#a8f0168c;background:#a8f0161a}.lobby-player-row.is-disconnected{opacity:.62}.lobby-player-main{display:flex;align-items:center;gap:8px;min-width:0}.lobby-slot-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.75);flex-shrink:0}.lobby-dc-tag{padding:2px 8px;border-radius:999px;background:#ff3b3b3d;border:1px solid rgba(255,59,59,.65);color:#ff9b9b;font-size:.74rem;font-weight:800}.lobby-guest-box{padding:10px 12px;border-radius:12px;background:#ffffff0d;border:1px solid rgba(255,255,255,.08);text-align:center;display:flex;flex-direction:column;gap:6px}.lobby-waiting-note{font-size:.86rem;color:var(--gold-bright);font-weight:700}.q-btn.is-disabled,.q-btn:disabled{opacity:.34;cursor:not-allowed}.lobby-laps-group{gap:4px}.lobby-laps-group .q-btn{padding:5px 9px;font-size:.8rem}#online-reconnect-banner{position:fixed;top:calc(var(--sat) + 10px);left:50%;transform:translate(-50%);z-index:65;padding:7px 18px;border-radius:999px;background:#b42a10f0;border:1px solid rgba(255,210,140,.75);color:#fff;font-size:.88rem;font-weight:800;box-shadow:0 6px 20px #0000008c;pointer-events:none}#online-toast{position:fixed;bottom:calc(var(--sab) + 22px);left:50%;transform:translate(-50%);z-index:70;padding:8px 20px;border-radius:999px;background:#14200cf2;border:1px solid var(--lime-bright);color:var(--lime-bright);font-size:.9rem;font-weight:800;box-shadow:0 8px 24px #0009;pointer-events:none}#quality-toast{position:fixed;bottom:calc(var(--sab) + 64px);left:50%;transform:translate(-50%);z-index:71;max-width:min(380px,calc(100vw - 24px));padding:7px 16px;border-radius:999px;background:#0e141ef0;border:1px solid rgba(242,190,84,.72);color:#f8e5b8;font-size:.84rem;font-weight:800;text-align:center;box-shadow:0 8px 24px #0000008c;pointer-events:none}body.is-landscape.is-compact #quality-toast{bottom:calc(var(--sab) + 12px);font-size:.76rem;padding:5px 13px}.online-compact-card{max-width:340px;text-align:center}.menu-sec-btn{border:1px solid var(--panel-border);background:var(--panel-bg);color:var(--text-main);font-family:inherit;font-size:clamp(.9rem,1.6vw,1.02rem);font-weight:700;padding:11px 22px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);transition:background .15s,border-color .15s}.menu-sec-btn:hover{background:#a8f0162e;border-color:var(--lime-bright)}.paint-strip{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--panel-bg);border:1px solid var(--panel-border);backdrop-filter:blur(8px)}.paint-strip-label{font-size:.82rem;color:var(--text-dim);margin-left:4px}.paint-dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;transition:transform .12s,border-color .12s;padding:0}.paint-dot.is-selected{border-color:var(--lime-bright);box-shadow:0 0 0 2px #a8f0168c;transform:scale(1.15)}.menu-meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}.best-lap-pill{padding:5px 14px;border-radius:999px;background:var(--panel-bg);border:1px solid var(--panel-border);font-size:.84rem;color:var(--gold-bright);font-variant-numeric:tabular-nums}.controls-hint{font-size:.78rem;color:#fff8e8c7;text-shadow:0 2px 6px rgba(0,0,0,.75);text-align:center}.dev-footer-credit{font-size:.82rem;font-weight:800;color:var(--lime-bright);text-shadow:0 2px 8px rgba(0,0,0,.85);letter-spacing:.02em}#orientation-choice-overlay{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:max(16px,var(--sat)) max(16px,var(--sar)) max(16px,var(--sab)) max(16px,var(--sal));background:radial-gradient(circle at 50% 35%,#161d2cf7,#080a10fc);overflow-y:auto}.orientation-choice-card{width:min(100%,520px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 18px;border-radius:24px;background:#0e121af0;border:1px solid var(--panel-border);box-shadow:0 20px 52px #000000bf,0 0 32px #a8f01624;text-align:center}.orientation-choice-title{margin:0;font-size:clamp(1.45rem,5vw,1.95rem);font-weight:900;color:var(--lime-bright);text-shadow:0 0 18px rgba(168,240,22,.35)}.orientation-choice-sub{margin:-8px 0 0;font-size:.86rem;color:var(--text-dim);line-height:1.45}.orientation-cards-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.orientation-option-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 12px;border-radius:18px;border:2px solid rgba(168,240,22,.42);background:linear-gradient(160deg,#18202eeb,#0e121cf5);color:var(--text-main);font-family:inherit;cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s,background .14s;box-shadow:0 8px 24px #00000073}.orientation-option-card:hover,.orientation-option-card:active{transform:translateY(-2px) scale(1.015);border-color:var(--lime-bright);background:linear-gradient(160deg,#2c4814a6,#221036c7);box-shadow:0 10px 28px #0000008c,0 0 20px #a8f0164d}.phone-icon-wrap{width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#a8f0161f;border:1px solid rgba(168,240,22,.32)}.phone-icon-svg{display:block;width:52px;height:52px}.orientation-option-label{font-size:1.25rem;font-weight:900;color:#fff}.orientation-option-desc{font-size:.78rem;color:var(--text-dim);line-height:1.38}#landscape-hint{position:fixed;top:calc(var(--sat) + 128px);right:max(10px,var(--sar));z-index:52;max-width:min(278px,calc(100vw - 104px));padding:8px 10px;border-radius:14px;background:#0d121cf0;border:1px solid rgba(168,240,22,.6);box-shadow:0 8px 24px #000000a6,0 0 14px #a8f01633;display:flex;flex-direction:column;gap:6px;pointer-events:auto;backdrop-filter:blur(8px)}.landscape-hint-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.landscape-hint-text{font-size:.82rem;font-weight:800;color:var(--lime-bright)}.landscape-hint-close{border:none;background:#ffffff1f;color:#fff;width:24px;height:24px;border-radius:999px;font-size:.78rem;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.landscape-hint-switch{border:1px solid rgba(168,240,22,.7);background:linear-gradient(135deg,#2d7a0ce0,#184a06f0);color:#fff;font-family:inherit;font-size:.78rem;font-weight:800;padding:6px 10px;border-radius:10px;cursor:pointer;width:100%}body:not(.is-touch) .js-orientation-setting{display:none!important}body.is-touch .controls-hint{display:none}.modal-backdrop{position:fixed;top:var(--vv-top, 0px);left:0;right:0;height:var(--vv-height, 100dvh);z-index:35;display:flex;align-items:center;justify-content:center;padding:max(12px,var(--sat)) max(12px,var(--sar)) max(12px,var(--sab)) max(12px,var(--sal));background:#080a0fc2;backdrop-filter:blur(8px)}.modal-card{width:min(calc(100vw - 24px),470px);max-height:calc(var(--vv-height, 100dvh) - max(24px,var(--sat) + var(--sab) + 16px));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 22px;border-radius:20px;background:#0e121af5;border:1px solid var(--panel-border);display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 48px #000000b8,0 0 24px #a8f0161f}.modal-header-brand{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.modal-card h2{margin:0;font-size:1.42rem;color:var(--lime-bright);text-align:center}.modal-sub-en{margin:-4px 0 2px;font-size:.78rem;color:var(--text-dim);text-align:center;direction:ltr}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:#ffffff0d;border:1px solid rgba(255,255,255,.08);max-width:100%}.setting-row>div,.setting-row-head>div{min-width:0}.setting-row.is-stacked{flex-direction:column;align-items:stretch;gap:8px}.setting-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn-listen{padding:5px 12px;border-radius:999px;border:1px solid rgba(191,44,255,.65);background:#bf2cff38;color:#f3dbff;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap}.btn-listen.is-on{background:linear-gradient(135deg,#a8f016,#6fb406);border-color:#e4ff94;color:#0b1105}.setting-label{font-size:.92rem;font-weight:700;color:var(--text-main)}.setting-sub{font-size:.74rem;color:var(--text-dim);margin-top:2px}.pill-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;min-width:0;max-width:100%}.q-btn{border:1px solid transparent;background:#ffffff17;color:var(--text-main);padding:6px 12px;border-radius:999px;font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:background .14s,border-color .14s}.q-btn:hover{background:#a8f0162e}.q-btn.is-selected{background:linear-gradient(135deg,#a8f016,#72b808);color:#0c1206;border-color:#e4ff94}#setup-track-row .setting-label{flex-shrink:0}#setup-track-pills{flex:1 1 auto}#setup-track-pills .q-btn{white-space:nowrap}.toggle-btn{min-width:96px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:#ffffff14;color:var(--text-main);font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer}.toggle-btn.is-on{background:linear-gradient(135deg,#2d7a0c,#184a06);border-color:var(--lime-bright);color:#fff}.toggle-btn.btn-danger-inline{border-color:#ff64647a;color:#ffb8b8}.toggle-btn.btn-danger-inline.is-armed{background:linear-gradient(135deg,#cd2424eb,#7c1218f2);border-color:#ff8e8e;color:#fff}.vol-control{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 180px;max-width:100%}.vol-control input[type=range]{flex:1 1 auto;min-width:0;width:100%;accent-color:var(--lime);cursor:pointer}.slider-val{min-width:44px;flex-shrink:0;text-align:left;font-size:.82rem;font-weight:700;color:var(--lime-bright);font-variant-numeric:tabular-nums;direction:ltr}.name-input-box{width:100%;padding:12px 14px;border-radius:12px;border:2px solid rgba(168,240,22,.45);background:#080b12e6;color:#fff;font-family:inherit;font-size:1.15rem;font-weight:700;text-align:center;outline:none;user-select:text;-webkit-user-select:text}.name-input-box:focus{border-color:var(--lime-bright);box-shadow:0 0 0 3px #a8f01638}.name-error{margin:-4px 0 0;font-size:.84rem;font-weight:700;color:#ff6b6b;text-align:center}.credits-line{text-align:center;font-size:.78rem;color:var(--text-dim);border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:2px}.howto-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--text-main)}.howto-list li{padding:8px 12px;border-radius:10px;background:#ffffff0d;line-height:1.5}.howto-list strong{color:var(--lime-bright)}.modal-btn{width:100%;padding:11px 18px;border-radius:12px;border:1px solid var(--panel-border);background:#ffffff14;color:var(--text-main);font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer;transition:background .14s}.modal-btn:hover{background:#a8f0162e}.modal-btn.primary{background:linear-gradient(135deg,#2d7a0c,#184a06);border-color:var(--lime-bright);color:#fff}.modal-btn.danger{background:linear-gradient(135deg,#a81c1cd1,#600e12e6);border-color:#ff5858b8;color:#fff}.modal-btn.danger:hover{background:linear-gradient(135deg,#cd2424e6,#7c1218f2)}#exit-confirm-overlay{z-index:40}.exit-confirm-card{width:min(calc(100vw - 24px),380px)}.exit-confirm-note{margin:0;padding:8px 12px;border-radius:10px;background:#f2be5424;border:1px solid rgba(242,190,84,.45);color:var(--gold-bright);font-size:.88rem;font-weight:700;text-align:center}.modal-actions-row{display:flex;gap:10px}.results-card{width:min(94vw,560px)}.results-headline-row{display:flex;align-items:center;justify-content:center;gap:14px}.results-headline{text-align:center;font-size:1.75rem;font-weight:900;color:var(--lime-bright);margin:0}.results-sub{text-align:center;font-size:.88rem;color:var(--text-dim);margin:-4px 0 4px}.results-table{width:100%;border-collapse:collapse;font-size:.9rem}.results-table th{text-align:right;padding:7px 9px;color:var(--lime-bright);border-bottom:1px solid rgba(168,240,22,.35);font-weight:700}.results-table td{padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.08);font-variant-numeric:tabular-nums}.results-row.is-player{background:#a8f0162e;font-weight:800;color:#fff}.results-row.is-eliminated:not(.is-player){opacity:.72}.racer-name-cell{display:flex;align-items:center;gap:8px}.racer-swatch{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);flex-shrink:0}#hud{position:fixed;inset:0;z-index:10;pointer-events:none}.hud-top-bar{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.hud-race-panel{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border-radius:14px;background:var(--panel-bg);border:1px solid var(--panel-border);backdrop-filter:blur(8px);min-width:204px}.hud-pos-lap-row{display:flex;align-items:center;justify-content:space-between;gap:14px}.hud-pos-box{display:flex;align-items:baseline;gap:4px}.hud-solo-badge{padding:3px 10px;border-radius:999px;background:#bf2cff3d;border:1px solid rgba(191,44,255,.6);font-size:.76rem;font-weight:800;color:#f0d4ff}.hud-pos-label{font-size:.72rem;color:var(--text-dim)}#hud-pos-val{font-size:1.65rem;font-weight:900;color:var(--lime-bright);line-height:1;font-variant-numeric:tabular-nums}.hud-pos-total{font-size:.9rem;color:var(--text-dim);font-weight:700}.hud-lap-box{display:flex;align-items:baseline;gap:4px}#hud-lap-val{font-size:1.22rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.hud-timers{display:flex;flex-direction:column;gap:2px;font-size:.76rem;color:var(--text-dim);border-top:1px solid rgba(255,255,255,.1);padding-top:5px;font-variant-numeric:tabular-nums}.hud-timer-line{display:flex;justify-content:space-between;gap:10px}.hud-timer-line strong{color:#fffaf0;font-weight:700}#hud-standings-list{display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(255,255,255,.1);padding-top:5px;font-size:.74rem}.hud-standing-item{display:flex;align-items:center;gap:6px;padding:2px 6px;border-radius:6px;color:var(--text-dim)}.hud-standing-item.is-player{background:#a8f01638;color:#fff;font-weight:800}.hud-standing-item.is-eliminated{opacity:.45;text-decoration:line-through}.hud-standing-pos{width:16px;font-weight:800;color:var(--lime-bright)}.hud-standing-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}.hud-actions{display:flex;gap:8px;pointer-events:auto;align-items:center}.hud-pill{border:1px solid var(--panel-border);background:var(--panel-bg);color:var(--text-main);font-family:inherit;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px)}.hud-pill:hover{background:#a8f01638}.hud-badge{background:var(--panel-bg);border:1px solid var(--panel-border);padding:6px 12px;border-radius:999px;font-size:.78rem;color:var(--lime-bright);backdrop-filter:blur(6px)}#hud-countdown{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(.95);font-size:clamp(3.4rem,11vw,6.2rem);font-weight:900;color:#fff;text-shadow:0 6px 28px rgba(0,0,0,.88),0 0 24px rgba(168,240,22,.65);pointer-events:none;opacity:0;transition:opacity .14s,transform .14s}#hud-countdown.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1.06)}#hud-countdown.is-go{color:var(--lime-bright);text-shadow:0 6px 28px rgba(0,0,0,.88),0 0 36px rgba(168,240,22,.9)}#hud-final-lap{position:absolute;top:26%;left:50%;transform:translate(-50%,-50%) scale(.82);padding:12px 34px;border-radius:999px;background:linear-gradient(135deg,#101620f0,#3e0c5cf0);border:2px solid var(--lime-bright);color:var(--lime-bright);font-size:clamp(1.6rem,4.8vw,2.8rem);font-weight:900;box-shadow:0 10px 36px #000000b3,0 0 28px #a8f0168c;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}#hud-final-lap.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1.02)}#hud-wrongway{position:absolute;top:20%;left:50%;transform:translate(-50%);padding:10px 28px;border-radius:999px;background:#d21818eb;border:2px solid #ffb3b3;color:#fff;font-size:clamp(1.15rem,2.8vw,1.55rem);font-weight:900;box-shadow:0 8px 26px #dc181899;display:none}#hud-wrongway.is-visible{display:block}#hud-drift-badge{position:absolute;top:66px;left:50%;transform:translate(-50%) scale(.9);padding:6px 20px;border-radius:999px;background:linear-gradient(135deg,#bf2cffeb,#e04620eb);color:#fff;font-weight:800;font-size:1rem;opacity:0;transition:opacity .16s,transform .16s}#hud-drift-badge.is-visible{opacity:1;transform:translate(-50%) scale(1)}#hud-commentator,#hud-launch-cue{position:absolute;left:50%;border-radius:999px;color:#fff;font-weight:800;pointer-events:none;opacity:0;z-index:12;transition:opacity .16s}#hud-commentator{bottom:max(18px,var(--sab));transform:translate(-50%);max-width:min(440px,calc(100vw - 440px));display:inline-flex;align-items:center;gap:7px;padding:6px 12px;background:#0b0f18e0;border:1px solid #f2be54b3;font-size:.86rem}#hud-commentator.is-visible,#hud-launch-cue.is-visible{opacity:1}.commentator-tag{background:#e8a62c;color:#120d04;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:900;flex-shrink:0}#hud-launch-cue{top:47%;transform:translate(-50%,-50%);padding:5px 14px;background:#0e121ce0;border:2px solid #f2be548c;font-size:clamp(.82rem,2.2vw,1rem);white-space:nowrap}#hud-launch-cue.is-green,#hud-launch-cue.is-perfect{background:#186c0cf0;border-color:var(--lime-bright)}#hud-launch-cue.is-early,#hud-launch-cue.is-bog{background:#b22c12f0;border-color:#ffb380}.bar-track.lg{box-shadow:0 0 12px #a8f016;background:#a8f01647}.bar-track.le{box-shadow:0 0 12px #ff4c30;background:#ff443042}.results-commentator{margin:0;padding:6px 12px;border-radius:12px;background:#f2be541f;border:1px solid #f2be546b;color:var(--gold-bright);font-size:.84rem;font-weight:800;text-align:center}#hud-h2-pills{position:absolute;top:max(12px,var(--sat));left:50%;transform:translate(-50%);display:flex;gap:6px;z-index:11;pointer-events:none;max-width:min(500px,calc(100vw - 460px))}body.is-landscape:not(.is-compact):not(.is-split) #hud-h2-pills{left:calc(max(14px,var(--sal)) + clamp(462px,38vw,506px));right:calc(max(14px,var(--sar)) + clamp(246px,21vw,286px));transform:none;max-width:none;justify-content:center;flex-wrap:wrap}@media(max-width:1020px){body.is-landscape:not(.is-compact):not(.is-split) #hud-h2-pills{top:calc(max(12px,var(--sat)) + 56px);left:calc(max(14px,var(--sal)) + 116px);right:calc(max(14px,var(--sar)) + 246px)}}.hp{padding:4px 9px;border-radius:999px;background:#0b0f18dc;border:1px solid #fff3;font:800 .76rem inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#hud-rival-pill{border-color:#ff4b6eb8;color:#ffd9e0}#hud-rival-pill.is-ahead{border-color:#a8f016b8;color:var(--lime-bright)}#hud-rival-pill.is-eliminated{border-color:#ff6b6b88;color:#ffb4b4;opacity:.76}#hud-challenge-pill{border-color:#f2be54b0;color:var(--gold-bright)}#hud-challenge-pill.is-done{border-color:var(--lime-bright);background:#1b4d08e0;color:#fff}#hud-ko-danger{border-color:#ff453a;background:#a81016ec;color:#fff;box-shadow:0 0 14px #ff3b3bad;animation:koDangerPulse .85s ease-in-out infinite}#hud-reverse-badge{border-color:#ff9f1cd9;background:#3a1d06e6;color:#ffd88a}#hud-cup-badge{border-color:#f2be54d9;background:#2b2006e6;color:var(--gold-bright)}@keyframes koDangerPulse{0%,to{transform:scale(1);box-shadow:0 0 10px #ff3b3b8c}50%{transform:scale(1.04);box-shadow:0 0 20px #ff3b3bf2}}.ko-laps-note{font-size:.82rem;font-weight:800;color:var(--gold-bright)}.cup-mode-hint{margin:-4px 0 2px;padding:0 10px;font-size:.74rem;font-weight:700;color:var(--gold-bright);text-align:right;opacity:.92}.cup-order-list{display:flex;flex-direction:column;gap:5px;width:100%}.cup-order-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;border-radius:10px;background:#a8f01614;border:1px solid rgba(168,240,22,.32);font-size:.86rem;font-weight:800}.cup-order-main{display:flex;align-items:center;gap:8px;min-width:0}.cup-order-num{width:22px;height:22px;border-radius:999px;background:#f2be5438;border:1px solid rgba(242,190,84,.72);color:var(--gold-bright);font-size:.76rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-variant-numeric:tabular-nums}.cup-order-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cup-order-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}.cup-order-btn{border:1px solid rgba(255,255,255,.22);background:#ffffff14;color:var(--text-main);font-family:inherit;font-size:.74rem;font-weight:800;min-width:26px;height:24px;padding:0 6px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.cup-order-btn:hover:not(:disabled){background:#a8f01638;border-color:var(--lime-bright)}.cup-order-btn:disabled{opacity:.3;cursor:not-allowed}.cup-avail-pool{display:flex;flex-wrap:wrap;gap:6px;width:100%;padding-top:4px;border-top:1px solid rgba(255,255,255,.1)}.cup-pts-delta{margin-inline-start:5px;font-size:.72rem;font-weight:800;color:var(--lime-bright);opacity:.92}.results-row.is-human td{background:#a8f01629;color:#fff;font-weight:800}#hud-lap-val.is-timed-urgent{color:#ff453a;text-shadow:0 0 12px rgba(255,69,58,.75);animation:timedUrgentPulse .85s ease-in-out infinite}@keyframes timedUrgentPulse{0%,to{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.82}}.hc{padding:3px 9px;border-radius:999px;font:800 .74rem inherit;background:#fff1;border:1px solid #fff3}.hc.g{color:var(--gold-bright);border-color:#f2be5477}.hc.ok{border-color:#a8f01699;color:var(--lime-bright);background:#a8f0161c}.hc.b{border-color:#bf2cff99;color:#f0d4ff;background:#bf2cff22}.is-celebrating{background:linear-gradient(#080a0f18,#080a0f55 46%,#080a0fe0)!important;backdrop-filter:none!important;align-items:flex-end!important}.is-celebrating .results-card{max-height:56dvh}.h2f{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.ps{flex:1;min-width:78px;padding:5px 6px;border-radius:10px;background:#fff1;border:1px solid #fff2;text-align:center;font:800 .74rem inherit}.ps.p1{border-color:#f2be54b8;background:#f2be541f;color:var(--gold-bright)}.ps.p2{border-color:#cfd8e399}.ps.p3{border-color:#cd7f3299}.ps i{display:block;font-style:normal;font-size:.65rem;opacity:.85}.h2e{margin:0;padding:7px 10px;border-radius:11px;background:#2ca8ff1c;border:1px solid #2ca8ff77;color:#d6f0ff;font:800 .82rem inherit;text-align:center}#btn-revenge-results{background:linear-gradient(135deg,#a81838,#580c24);border-color:#ff6b8b;color:#fff}.as{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}.as div,.ai{padding:6px 5px;border-radius:10px;background:#fff1;border:1px solid #fff2}.as b{display:block;font-size:1rem;color:var(--lime-bright)}.as span,.ai small{font-size:.67rem;color:var(--text-dim)}.ag{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ai{display:flex;align-items:center;gap:6px;opacity:.45}.ai.is-unlocked{opacity:1;border-color:#f2be5488;background:#a8f01618}.ai b{display:block;font-size:.77rem}.ai i{font-style:normal;font-size:1.1rem}.hud-cluster{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));min-width:230px;padding:14px 18px;border-radius:16px;background:var(--panel-bg);border:1px solid var(--panel-border);backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:10px}.hud-speed-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}.speed-group{display:flex;align-items:baseline;gap:6px}#hud-speed-val{font-size:2.85rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#fff}.speed-unit{font-size:.88rem;font-weight:700;color:var(--lime-bright)}.gear-box{display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,#a8f01638,#bf2cff24);border:1px solid rgba(168,240,22,.55)}.gear-label{font-size:.62rem;color:var(--text-dim);line-height:1}#hud-gear-val{font-size:1.55rem;font-weight:900;color:var(--lime-bright);line-height:1.1}.bar-track{width:100%;height:8px;border-radius:999px;background:#ffffff24;overflow:hidden}#hud-rpm-fill{height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,#a8f016,#f2be54 68%,#ff453a);transition:width .05s linear}#hud-rpm-fill.is-redline{background:linear-gradient(90deg,#ff7b29,#ff2424)}.nitro-row{display:flex;align-items:center;gap:8px}.nitro-tag{font-size:.78rem;font-weight:800;color:#8fd4ff;white-space:nowrap}#hud-nitro-wrap{flex:1;height:10px;border-radius:999px;background:#2ca8ff29;border:1px solid rgba(44,168,255,.35);overflow:hidden}#hud-nitro-fill{height:100%;width:75%;border-radius:999px;background:linear-gradient(90deg,#1b7ae6,#42ccff,#ccf2ff);transition:width .06s linear}#hud-nitro-wrap.is-boosting{box-shadow:0 0 14px #2ca8ffd9;border-color:#9ce0ff}#hud-draft-chip{position:absolute;bottom:calc(100% + 6px);left:0;padding:3px 10px;border-radius:999px;background:#0e2234e0;border:1px solid rgba(130,220,255,.72);color:#c8eeff;font-size:.72rem;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .14s ease,transform .14s ease;box-shadow:0 0 12px #5ac8ff52}#hud-draft-chip.is-visible{opacity:1;transform:translateY(0)}#hud-ghost-delta{position:absolute;top:calc(max(12px,var(--sat)) + 44px);left:max(14px,var(--sal));z-index:11;padding:4px 11px;border-radius:999px;background:#0b0f16e0;border:1px solid rgba(255,255,255,.25);font-size:.82rem;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s ease}#hud-ghost-delta.is-visible{opacity:1}#hud-ghost-delta.is-ahead{border-color:#6ee650;color:#b8ff6a;background:#0e300ceb}#hud-ghost-delta.is-behind{border-color:#ff5c5c;color:#ff9c9c;background:#3a0c10eb}.hud-minimap-wrap{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right));padding:6px;border-radius:16px;background:var(--panel-bg);border:1px solid var(--panel-border);backdrop-filter:blur(8px);line-height:0}#minimap-canvas{width:152px;height:152px;display:block}#touch-controls{position:fixed;inset:0;z-index:15;pointer-events:none;display:none}#touch-controls.is-touch-device{display:block}#wheel-capture-zone{position:absolute;bottom:max(4px,env(safe-area-inset-bottom));left:max(4px,env(safe-area-inset-left));width:216px;height:186px;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;cursor:grab}#wheel-capture-zone.is-active{cursor:grabbing}#steering-wheel-canvas{width:144px;height:144px;display:block;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 14px rgba(0,0,0,.65))}.touch-legacy-arrows{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));display:none;direction:ltr;gap:10px;pointer-events:auto}#touch-controls.is-steer-buttons #wheel-capture-zone{display:none}#touch-controls.is-steer-buttons .touch-legacy-arrows{display:flex}.touch-zone-right{position:absolute;bottom:max(14px,var(--sab));right:max(14px,var(--sar));display:flex;direction:ltr;align-items:flex-end;gap:10px;pointer-events:auto}.touch-pedals-row{display:flex;direction:ltr;align-items:flex-end;gap:10px}.touch-col{display:flex;flex-direction:column;gap:8px}.t-btn{width:68px;height:68px;border-radius:18px;border:2px solid rgba(255,255,255,.28);background:#0e121a9e;color:#fff;font-family:inherit;font-size:.96rem;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;backdrop-filter:blur(4px)}.t-btn.is-active{transform:scale(.95);filter:brightness(1.22)}.t-btn-gas{width:68px;height:118px;border-radius:14px 14px 20px 20px;background:repeating-linear-gradient(0deg,rgba(168,240,22,.16) 0 5px,transparent 5px 11px),linear-gradient(180deg,#167624b8,#0a3814d1);border-color:#a8f016b8;box-shadow:inset 0 2px 8px #ffffff2e,0 6px 16px #0000007a}#touch-controls.is-auto-accel .t-btn-gas{display:none}.auto-accel-badge{display:none;padding:4px 10px;border-radius:999px;background:#165c10d1;border:1px solid var(--lime-bright);color:#e6ffbd;font-size:.72rem;font-weight:700;text-align:center;white-space:nowrap}#touch-controls.is-auto-accel .auto-accel-badge{display:block}.t-btn-brake{width:78px;height:82px;border-radius:12px 12px 18px 18px;background:repeating-linear-gradient(90deg,rgba(255,130,130,.16) 0 6px,transparent 6px 12px),linear-gradient(180deg,#b21c24b8,#600e14d1);border-color:#ff7878a6;box-shadow:inset 0 2px 8px #ffffff26,0 6px 16px #0000007a}.t-btn-nitro{width:68px;height:50px;border-radius:14px;background:linear-gradient(135deg,#1476d4bd,#0e3e94d1);border-color:#66ccffbf;font-size:.84rem}.t-btn-drift{width:68px;height:48px;border-radius:14px;background:linear-gradient(135deg,#a020dab8,#5c1088d1);border-color:#d678ffb3;font-size:.82rem}body.is-landscape.is-compact .orientation-choice-card{padding:12px 16px;gap:10px}body.is-landscape.is-compact .orientation-choice-card .ya-hex-md{width:48px;height:48px}body.is-landscape.is-compact .orientation-choice-title{font-size:1.32rem}body.is-landscape.is-compact .orientation-option-card{padding:12px 10px;gap:6px}body.is-landscape.is-compact .phone-icon-wrap{width:50px;height:50px}body.is-landscape.is-compact .phone-icon-svg{width:38px;height:38px}body.is-landscape.is-compact .orientation-option-label{font-size:1.05rem}body.is-landscape.is-compact #splash-overlay{padding:12px 20px}body.is-landscape.is-compact .splash-card{gap:8px}body.is-landscape.is-compact .ya-hex-lg{width:92px;height:92px}body.is-landscape.is-compact .splash-dev-ar{font-size:1.35rem}body.is-landscape.is-compact .splash-welcome-box{padding:8px 16px}body.is-landscape.is-compact .splash-cta{padding:8px 26px;font-size:.92rem}body.is-landscape.is-compact .modal-card{padding:14px 16px;gap:8px}body.is-landscape.is-compact .modal-card .ya-hex-md,body.is-landscape.is-compact .modal-card .ya-hex-sm{width:42px;height:42px}body.is-landscape.is-compact .modal-card h2{font-size:1.18rem}body.is-landscape.is-compact .setting-row{padding:7px 10px}body.is-landscape.is-compact .modal-btn{padding:9px 14px;font-size:.9rem}body.is-landscape.is-compact .hud-cluster{bottom:auto;top:max(8px,var(--sat));left:max(10px,var(--sal));min-width:152px;padding:6px 10px;gap:4px;border-radius:12px}body.is-landscape.is-compact #hud-speed-val{font-size:1.55rem}body.is-landscape.is-compact .speed-unit{font-size:.7rem}body.is-landscape.is-compact .gear-box{width:28px;height:28px;border-radius:8px}body.is-landscape.is-compact .gear-label{display:none}body.is-landscape.is-compact #hud-gear-val{font-size:1rem}body.is-landscape.is-compact .bar-track{height:5px}body.is-landscape.is-compact #hud-nitro-wrap{height:7px}body.is-landscape.is-compact .nitro-tag{font-size:.66rem}body.is-landscape.is-compact #hud-draft-chip{bottom:auto;top:0;left:calc(100% + 6px);font-size:.64rem;padding:2px 8px}body.is-landscape.is-compact #hud-ghost-delta{top:calc(max(8px,var(--sat)) + 90px);left:calc(max(10px,var(--sal)) + 94px);font-size:.7rem;padding:2px 8px}body.is-landscape.is-compact .hud-top-bar{top:max(8px,var(--sat));left:auto;right:max(10px,var(--sar));justify-content:flex-start;gap:6px}body.is-landscape.is-compact .hud-race-panel{min-width:122px;padding:5px 9px;gap:3px;border-radius:11px}body.is-landscape.is-compact #hud-pos-val{font-size:1.12rem}body.is-landscape.is-compact #hud-lap-val{font-size:.94rem}body.is-landscape.is-compact .hud-timers{font-size:.64rem;padding-top:3px}body.is-landscape.is-compact .hud-timer-line.is-secondary,body.is-landscape.is-compact #hud-standings-list{display:none}body.is-landscape.is-compact .hud-actions{gap:5px}body.is-landscape.is-compact .hud-pill{padding:5px 9px;font-size:.7rem}body.is-landscape.is-compact .hud-badge{display:none}body:not(.is-split).is-landscape.is-compact .hud-top-bar{left:calc(max(10px,var(--sal)) + 168px)}body:not(.is-split).is-landscape.is-compact .hud-race-panel{flex-shrink:0}body:not(.is-split).is-landscape.is-compact .hud-actions{flex-wrap:wrap;min-width:0}body:not(.is-split).is-landscape.is-compact .hud-pill{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}body.is-landscape.is-compact .hud-minimap-wrap{bottom:auto;right:auto;top:calc(max(8px,var(--sat)) + 82px);left:max(10px,var(--sal));padding:4px;border-radius:11px}body.is-landscape.is-compact #minimap-canvas{width:78px;height:78px}.is-landscape.is-compact #hud-commentator,.is-portrait #hud-commentator{right:max(10px,var(--sar));left:auto;bottom:auto;transform:none;padding:5px 10px}.is-landscape.is-compact #hud-commentator{top:calc(max(8px,var(--sat)) + 110px);max-width:min(340px,calc(100vw - 114px));font-size:.76rem}.is-landscape.is-compact #hud-h2-pills{top:calc(max(8px,var(--sat)) + 78px);right:max(10px,var(--sar));left:auto;transform:none;flex-direction:row;align-items:center;gap:5px;max-width:calc(100vw - 114px)}.is-landscape.is-compact .hp{font-size:.68rem;padding:3px 9px;min-width:104px;text-align:center}body.is-landscape.is-screen-compact #wheel-capture-zone{width:196px;height:164px}body.is-landscape.is-screen-compact #steering-wheel-canvas{width:128px;height:128px}@media(max-width:600px){body.is-landscape.is-compact .hud-cluster{min-width:132px;padding:5px 8px}body.is-landscape.is-compact .hud-race-panel{min-width:112px;padding:4px 7px}body.is-landscape.is-compact .hud-pos-lap-row{gap:8px}body.is-landscape.is-compact .hud-pill{padding:4px 7px;font-size:.65rem}body.is-landscape.is-compact .hud-actions{gap:4px}body:not(.is-split).is-landscape.is-compact .hud-speed-row{gap:6px}body:not(.is-split).is-landscape.is-compact .hud-top-bar{left:calc(max(10px,var(--sal)) + 150px)}body:not(.is-split).is-landscape.is-compact #btn-camera{order:1}}@media(max-height:350px){body.is-landscape.is-compact .hud-minimap-wrap{top:calc(max(8px,var(--sat)) + 76px);padding:3px}body.is-landscape.is-compact #minimap-canvas{width:58px;height:58px}body.is-landscape.is-screen-compact #wheel-capture-zone{width:170px;height:146px}body.is-landscape.is-screen-compact #steering-wheel-canvas{width:116px;height:116px}}body.is-landscape.is-compact #start-overlay{padding:10px 16px}body.is-landscape.is-compact .brand-title{font-size:1.8rem}body.is-landscape.is-compact .ya-hex-sm{width:40px;height:40px}body.is-landscape.is-compact .controls-hint{display:none}body.is-landscape.is-compact #btn-start{padding:9px 28px;font-size:1rem}body.is-landscape.is-compact .menu-sec-btn{padding:8px 16px;font-size:.86rem}body.is-portrait #splash-overlay{padding:max(24px,var(--sat)) 20px max(28px,var(--sab))}body.is-portrait .splash-card{width:100%;max-width:360px;gap:16px}body.is-portrait .ya-hex-lg{width:146px;height:146px}body.is-portrait .splash-welcome-box{width:100%;padding:14px 16px}body.is-portrait .splash-cta{width:min(100%,310px);padding:13px 24px}body.is-portrait #name-overlay{align-items:flex-start;padding-top:clamp(18px,10dvh,76px)}body.is-portrait .modal-card{width:min(calc(100vw - 24px),420px);padding:16px 14px;gap:10px;border-radius:18px}body.is-portrait .modal-card h2{font-size:1.28rem}body.is-portrait .setting-row{padding:8px 10px;gap:8px;flex-wrap:wrap}body.is-portrait .setting-label{font-size:.88rem}body.is-portrait .setting-sub{font-size:.72rem}body.is-portrait .q-btn{padding:6px 10px;font-size:.8rem}body.is-portrait .vol-control{min-width:0;max-width:100%;flex:1 1 170px}body.is-portrait .modal-btn{padding:10px 12px;font-size:.92rem}body.is-portrait #start-overlay{padding:max(14px,var(--sat)) 16px max(16px,var(--sab));background:linear-gradient(180deg,#090c12c7,#090c1214 26%,#090c1200 58%,#090c12e0)}body.is-portrait .brand-header{gap:6px}body.is-portrait .brand-title-row{gap:10px}body.is-portrait .ya-hex-sm{width:44px;height:44px}body.is-portrait .brand-title{font-size:clamp(1.85rem,8.2vw,2.45rem)}body.is-portrait .brand-sub{font-size:.84rem}body.is-portrait .player-greeting-bar{padding:5px 12px;font-size:.84rem}body.is-portrait .start-footer{width:100%;gap:10px}body.is-portrait .menu-meta-row{width:100%;flex-direction:column;gap:8px}body.is-portrait .paint-strip{max-width:100%;padding:6px 12px;flex-wrap:wrap;justify-content:center}body.is-portrait .menu-buttons{width:100%;max-width:340px;display:grid;grid-template-columns:1fr 1fr;gap:10px}body.is-portrait #btn-start{grid-column:1 / -1;width:100%;padding:13px 20px;font-size:1.15rem}body.is-portrait #btn-online{width:100%;padding:10px;font-size:.92rem}body.is-portrait .menu-sec-btn{width:100%;padding:10px 12px;font-size:.9rem;text-align:center}body.is-portrait .controls-hint{display:none}body.is-portrait .results-card{width:min(calc(100vw - 24px),420px)}body.is-portrait .results-card .ya-hex-md{width:52px;height:52px}body.is-portrait .results-headline{font-size:1.38rem}body.is-portrait .results-sub{font-size:.8rem}body.is-portrait .results-table{font-size:.78rem}body.is-portrait .results-table th,body.is-portrait .results-table td{padding:6px 5px}body.is-portrait .hud-top-bar{position:static;display:block}body.is-portrait .hud-actions{position:absolute;top:calc(var(--sat) + 8px);left:max(10px,var(--sal));right:max(10px,var(--sar));justify-content:space-between;gap:6px}body.is-portrait .hud-pill{flex:1;text-align:center;padding:6px;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.is-portrait #btn-camera{flex:1.55}body.is-portrait .hud-solo-badge{padding:2px 5px;font-size:.6rem;white-space:nowrap}body.is-portrait .hud-badge{display:none}body.is-portrait .hud-cluster{position:absolute;top:calc(var(--sat) + 46px);bottom:auto;left:max(10px,var(--sal));width:calc(50% - 14px);min-width:0;padding:7px 10px;gap:4px;border-radius:12px}body.is-portrait #hud-speed-val{font-size:1.55rem}body.is-portrait .speed-unit{font-size:.68rem}body.is-portrait .gear-box{width:30px;height:30px;border-radius:8px}body.is-portrait .gear-label{display:none}body.is-portrait #hud-gear-val{font-size:1.02rem}body.is-portrait .bar-track{height:5px}body.is-portrait #hud-nitro-wrap{height:7px}body.is-portrait .nitro-tag{font-size:.66rem}body.is-portrait #hud-draft-chip{bottom:auto;top:calc(100% + 4px);left:auto;right:0;font-size:.64rem;padding:2px 8px}body.is-portrait #hud-ghost-delta{top:calc(var(--sat) + 210px);left:max(10px,var(--sal));font-size:.72rem;padding:2px 8px}body.is-portrait .hud-race-panel{position:absolute;top:calc(var(--sat) + 46px);right:max(10px,var(--sar));width:calc(50% - 14px);min-width:0;padding:7px 10px;gap:4px;border-radius:12px}body.is-portrait .hud-pos-lap-row{gap:4px}body.is-portrait .hud-lap-box{gap:3px;white-space:nowrap}body.is-portrait .hud-pos-label{font-size:.62rem}body.is-portrait #hud-pos-val{font-size:1.24rem}body.is-portrait .hud-pos-total{font-size:.76rem}body.is-portrait #hud-lap-val{font-size:.92rem}body.is-portrait .hud-timers{font-size:.68rem;padding-top:3px}body.is-portrait .hud-timer-line.is-secondary,body.is-portrait #hud-standings-list{display:none}body.is-portrait .hud-minimap-wrap{position:absolute;top:calc(var(--sat) + 128px);bottom:auto;left:max(10px,var(--sal));right:auto;padding:4px;border-radius:11px}body.is-portrait #minimap-canvas{width:68px;height:68px}body.is-portrait #hud-drift-badge{top:calc(var(--sat) + 212px);font-size:.88rem;padding:5px 16px}body.is-portrait #hud-wrongway{top:29%;font-size:1.08rem;padding:8px 20px}body.is-portrait #hud-final-lap{top:33%;font-size:1.48rem;padding:10px 24px}body.is-portrait #hud-countdown{top:38%}.is-portrait #hud-commentator{top:calc(var(--sat) + 128px);max-width:calc(100vw - 106px);font-size:.74rem;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.is-portrait #hud-h2-pills{top:calc(var(--sat) + 164px);right:max(10px,var(--sar));left:auto;transform:none;flex-direction:column;align-items:flex-end;gap:3px;max-width:calc(100vw - 106px)}.is-portrait .hp{font-size:.68rem;padding:3px 8px;border-radius:10px}body.is-portrait #wheel-capture-zone{bottom:max(12px,calc(var(--sab) + 10px));left:max(6px,var(--sal));width:var(--portrait-wheel-zone-w);height:var(--portrait-wheel-zone-h)}body.is-portrait #steering-wheel-canvas{width:var(--portrait-wheel-size);height:var(--portrait-wheel-size)}body.is-portrait .touch-legacy-arrows{bottom:max(20px,calc(var(--sab) + 14px));left:max(8px,var(--sal));gap:var(--portrait-pedal-gap)}body.is-portrait .touch-legacy-arrows .t-btn{width:var(--portrait-action-w);height:var(--portrait-action-w);font-size:1.15rem}body.is-portrait .touch-zone-right{bottom:max(12px,calc(var(--sab) + 10px));right:max(8px,var(--sar));flex-direction:column;align-items:flex-end;gap:var(--portrait-pedal-gap)}body.is-portrait .touch-pedals-row{gap:var(--portrait-pedal-gap)}body.is-portrait .touch-zone-right .touch-col{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:var(--portrait-pedal-gap);max-width:calc(var(--portrait-action-w) * 2 + var(--portrait-pedal-gap) + 6px)}body.is-portrait .touch-zone-right .auto-accel-badge{order:-1;flex-basis:100%}body.is-portrait .t-btn-nitro,body.is-portrait .t-btn-drift{width:var(--portrait-action-w);height:var(--portrait-action-h);font-size:clamp(.72rem,2.3vw,.82rem)}body.is-portrait .t-btn-brake{width:var(--portrait-brake-w);height:var(--portrait-brake-h);font-size:clamp(.8rem,2.6vw,.96rem)}body.is-portrait .t-btn-gas{width:var(--portrait-gas-w);height:var(--portrait-gas-h);font-size:clamp(.8rem,2.6vw,.96rem)}#split-overlay{position:fixed;inset:0;z-index:11;pointer-events:none}.split-pane-frame{position:absolute;box-sizing:border-box;overflow:hidden;pointer-events:none;border:1px solid rgba(255,255,255,.24)}.split-pane-frame.is-local{border:1.5px solid rgba(168,240,22,.58)}.split-remote-label{position:absolute;top:calc(var(--sat) + 6px);right:6px;max-width:calc(100% - 12px);display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#090d16d1;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(5px);font-size:.76rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.split-remote-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.82);flex-shrink:0}.split-remote-name{min-width:0;max-width:110px;overflow:hidden;text-overflow:ellipsis}.split-remote-meta{color:#f8f6f0db;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}.split-remote-badge{padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:900;flex-shrink:0}.split-remote-badge.is-dc{background:#ff3b3b47;border:1px solid rgba(255,92,92,.8);color:#ffb0b0}.split-remote-badge.is-done{background:#a8f01642;border:1px solid rgba(204,255,77,.85);color:var(--lime-bright)}.split-pane-frame.is-narrow .split-remote-meta,.split-pane-frame.has-badge .split-remote-meta{display:none}.split-pane-frame.is-short .split-remote-label{top:calc(var(--sat) + 3px);padding:2px 6px;gap:4px;font-size:.66rem}.split-pane-frame.is-short .split-remote-dot{width:7px;height:7px}.split-pane-frame.is-short .split-remote-meta{font-size:.62rem}.split-pane-frame.is-short .split-remote-badge{padding:0 5px;font-size:.6rem}body.is-split #hud{left:var(--split-local-left, 0px);top:var(--split-local-top, 0px);width:var(--split-local-width, 100%);height:var(--split-local-height, 100%);right:auto;bottom:auto;overflow:hidden}body.is-split #touch-controls{opacity:.72}body.is-split #wheel-capture-zone{max-height:calc(72vh - 8px)}body.is-split #steering-wheel-canvas{max-height:calc(72vh - 8px);max-width:calc(72vh - 8px)}body.is-split .hud-badge,body.is-split #hud-h2-pills,body.is-split #hud-ghost-delta,body.is-split #hud-standings-list,body.is-split .hud-timer-line.is-secondary,body.is-split.is-split-3 .hud-minimap-wrap{display:none}body.is-split #hud-countdown{top:44%;font-size:clamp(2.2rem,7vw,3.8rem)}body.is-split #hud-launch-cue{top:58%;font-size:.76rem;padding:4px 10px}body.is-split #hud-final-lap{top:34%;font-size:clamp(1.05rem,3.4vw,1.7rem);padding:7px 16px}body.is-split #hud-wrongway{top:28%;font-size:.92rem;padding:6px 14px}body.is-split #hud-drift-badge{top:auto;bottom:52px;font-size:.78rem;padding:4px 12px}body.is-split #hud-commentator{max-width:calc(100% - 14px);font-size:.72rem;padding:4px 9px;bottom:8px}body.is-split.is-landscape .hud-top-bar{top:6px;left:6px;right:6px;gap:6px}body.is-split.is-landscape .hud-race-panel{min-width:104px;padding:5px 8px;gap:2px;border-radius:10px}body.is-split.is-landscape #hud-pos-val{font-size:1.08rem}body.is-split.is-landscape #hud-lap-val{font-size:.88rem}body.is-split.is-landscape .hud-pos-total{font-size:.72rem}body.is-split.is-landscape .hud-timers{font-size:.62rem;padding-top:2px}body.is-split.is-landscape .hud-actions{gap:4px;flex-wrap:wrap;justify-content:flex-end}body.is-split.is-landscape .hud-pill{padding:4px 8px;font-size:.68rem}body.is-split.is-landscape .hud-cluster{bottom:8px;left:8px;min-width:132px;padding:7px 10px;gap:5px;border-radius:12px}body.is-split.is-landscape #hud-speed-val{font-size:1.48rem}body.is-split.is-landscape .speed-unit{font-size:.66rem}body.is-split.is-landscape .gear-box{width:26px;height:26px;border-radius:7px}body.is-split.is-landscape .gear-label{display:none}body.is-split.is-landscape #hud-gear-val{font-size:.96rem}body.is-split.is-landscape .bar-track{height:5px}body.is-split.is-landscape #hud-nitro-wrap{height:6px}body.is-split.is-landscape .nitro-tag{font-size:.64rem}body.is-split.is-landscape .hud-minimap-wrap{bottom:8px;right:8px;padding:4px;border-radius:10px}body.is-split.is-landscape #minimap-canvas{width:80px;height:80px}body.is-split.is-landscape.is-compact .hud-top-bar{top:6px;left:auto;right:6px;flex-direction:column;align-items:flex-end;gap:4px}body.is-split.is-landscape.is-compact .hud-cluster{top:6px;bottom:auto;left:6px;min-width:112px;padding:5px 8px;gap:3px}body.is-split.is-landscape.is-compact .hud-minimap-wrap{inset:66px auto auto 6px;padding:3px}body.is-split.is-landscape.is-compact #minimap-canvas{width:52px;height:52px}body.is-split.is-landscape.is-compact #hud-commentator{top:98px;right:6px;bottom:auto;max-width:calc(100% - 76px)}body.is-split.is-portrait .hud-actions{top:4px;left:6px;right:6px;gap:4px}body.is-split.is-portrait .hud-pill{padding:4px 5px;font-size:.64rem}body.is-split.is-portrait .hud-cluster{top:30px;left:6px;width:calc(50% - 9px);padding:5px 7px;gap:3px;border-radius:10px}body.is-split.is-portrait #hud-speed-val{font-size:1.24rem}body.is-split.is-portrait .speed-unit{font-size:.62rem}body.is-split.is-portrait .gear-box{width:24px;height:24px;border-radius:6px}body.is-split.is-portrait #hud-gear-val{font-size:.88rem}body.is-split.is-portrait .nitro-tag{font-size:.6rem}body.is-split.is-portrait .hud-race-panel{top:30px;right:6px;width:calc(50% - 9px);padding:5px 7px;gap:2px;border-radius:10px}body.is-split.is-portrait #hud-pos-val{font-size:1.02rem}body.is-split.is-portrait .hud-pos-total{font-size:.68rem}body.is-split.is-portrait #hud-lap-val{font-size:.84rem}body.is-split.is-portrait .hud-timers{font-size:.6rem;padding-top:2px}body.is-split.is-portrait .hud-minimap-wrap{inset:94px auto auto 6px;padding:3px;border-radius:9px}body.is-split.is-portrait #minimap-canvas{width:52px;height:52px}body.is-split.is-portrait #hud-commentator{top:94px;right:6px;bottom:auto;max-width:calc(100% - 76px)}.online-waiting-actions{display:flex;flex-direction:column;gap:8px;width:100%}#btn-waiting-split-toggle{width:100%}#online-waiting-overlay.is-split-banner{inset:auto auto auto 50%;bottom:max(10px,var(--sab));transform:translate(-50%);height:auto;width:auto;padding:0;background:transparent;backdrop-filter:none;pointer-events:none}#online-waiting-overlay.is-split-banner .online-waiting-card{pointer-events:auto;width:auto;max-width:calc(100vw - 16px);flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:8px 14px;border-radius:16px;background:#0b0f16eb;border:1.5px solid rgba(168,240,22,.65)}#online-waiting-overlay.is-split-banner .online-waiting-info{display:flex;align-items:center;gap:8px}#online-waiting-overlay.is-split-banner h2{font-size:.95rem;margin:0}#online-waiting-overlay.is-split-banner .lobby-waiting-note{font-size:.76rem}#online-waiting-overlay.is-split-banner .online-waiting-actions{flex-direction:row;width:auto;gap:6px}#online-waiting-overlay.is-split-banner #btn-waiting-split-toggle,#online-waiting-overlay.is-split-banner #btn-online-waiting-leave{width:auto;padding:5px 11px;font-size:.76rem;min-width:0}</style>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+<div id="loading-overlay">
+<div class="ya-hex-frame ya-hex-md"><img class="js-brand-emblem" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpolygon%20points='32,2%2058,17%2058,47%2032,62%206,47%206,17'%20fill='%23cfd6df'/%3E%3Cpolygon%20points='32,6%2054,19%2054,45%2032,58%2010,45%2010,19'%20fill='%23a6f016'/%3E%3Cpolygon%20points='32,10%2050,21%2050,43%2032,54%2014,43%2014,21'%20fill='%230e1218'/%3E%3Cpath%20d='M16%2020%20L24%2020%20L29%2030%20L35%2020%20L42%2020%20L31%2036%20L29%2046%20L22%2046%20L24%2036%20Z'%20fill='%23b8ff2c'/%3E%3Cpath%20d='M36%2025%20L42%2025%20L50%2046%20L43%2046%20L41%2041%20L35%2041%20L33%2046%20L28%2046%20Z'%20fill='%239ee812'/%3E%3C/svg%3E" alt="شعار ياسين عادل" /></div>
+<div class="loading-text">جاري تجهيز الحلبة...</div>
+<div id="loading-progress" class="loading-progress is-hidden">
+<div class="loading-progress-bar"><div id="loading-progress-fill" class="loading-progress-fill"></div></div>
+</div>
+<div id="loading-slow-note" class="loading-slow-note is-hidden">النت بطيء… لسه بنحمّل</div>
+<button type="button" id="loading-retry-btn" class="loading-retry-btn is-hidden">حاول تاني</button>
+</div>
+<div id="orientation-choice-overlay" class="is-hidden">
+<div class="orientation-choice-card">
+<div class="ya-hex-frame ya-hex-md"><img class="js-brand-emblem" alt="ياسين عادل YA" /></div>
+<h2 class="orientation-choice-title">اختار شكل الشاشة</h2>
+<p class="orientation-choice-sub">يمكنك اللعب بالطول أو بالعرض وتغييره في أي وقت من الإعدادات</p>
+<div class="orientation-cards-grid">
+<button type="button" class="orientation-option-card" id="btn-choose-portrait" data-choose-orientation="portrait">
+<span class="phone-icon-wrap" aria-hidden="true">
+<svg class="phone-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="18" y="6" width="28" height="52" rx="6" stroke="#ccff4d" stroke-width="3.2" fill="rgba(168,240,22,0.12)" />
+<line x1="27" y1="12" x2="37" y2="12" stroke="#ccff4d" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="32" cy="51" r="2.2" fill="#ccff4d" />
+<rect x="23" y="18" width="18" height="27" rx="2.5" stroke="#bf2cff" stroke-width="2" fill="rgba(191,44,255,0.16)" />
+</svg>
+</span>
+<span class="orientation-option-label">بالطول</span>
+<span class="orientation-option-desc">لعب مباشر بدون فك قفل الشاشة</span>
+</button>
+<button type="button" class="orientation-option-card" id="btn-choose-landscape" data-choose-orientation="landscape">
+<span class="phone-icon-wrap" aria-hidden="true">
+<svg class="phone-icon-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="18" width="52" height="28" rx="6" stroke="#ccff4d" stroke-width="3.2" fill="rgba(168,240,22,0.12)" />
+<line x1="12" y1="27" x2="12" y2="37" stroke="#ccff4d" stroke-width="2.4" stroke-linecap="round" />
+<circle cx="51" cy="32" r="2.2" fill="#ccff4d" />
+<rect x="18" y="23" width="27" height="18" rx="2.5" stroke="#bf2cff" stroke-width="2" fill="rgba(191,44,255,0.16)" />
+</svg>
+</span>
+<span class="orientation-option-label">بالعرض</span>
+<span class="orientation-option-desc">رؤية عريضة أفقية للحلبة</span>
+</button>
+</div>
+</div>
+</div>
+<div id="landscape-hint" class="is-hidden" role="status" aria-live="polite">
+<div class="landscape-hint-top">
+<span class="landscape-hint-text">لف الموبايل بالعرض</span>
+<button type="button" class="landscape-hint-close" id="btn-dismiss-landscape-hint" aria-label="إغلاق">✕</button>
+</div>
+<button type="button" class="landscape-hint-switch" id="btn-switch-to-portrait">العب بالطول بدل كده</button>
+</div>
+<div id="splash-overlay" class="is-hidden">
+<div class="splash-card">
+<div class="splash-emblem-wrap">
+<div class="splash-flash-ring"></div>
+<div class="ya-hex-frame ya-hex-lg"><img class="js-brand-emblem" alt="ياسين عادل YA" /></div>
+</div>
+<h1 class="splash-dev-ar">تطوير: ياسين عادل</h1>
+<p class="splash-dev-en">Developed by Yassin Adel</p>
+<div id="splash-welcome-box" class="splash-welcome-box is-hidden">
+<p class="splash-welcome-ar">ياسين عادل يرحّب بكم ويتمنّى لكم وقتاً ممتعاً</p>
+<p class="splash-welcome-en">Yassin Adel welcomes you and wishes you a great time</p>
+</div>
+<button type="button" class="splash-cta" id="btn-splash-continue">اضغط للمتابعة • Tap to Enter</button>
+</div>
+</div>
+<div id="name-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card">
+<div class="modal-header-brand">
+<div class="ya-hex-frame ya-hex-md"><img class="js-brand-emblem" alt="YA" /></div>
+<h2>اكتب اسمك</h2>
+<p class="modal-sub-en">Enter Your Driver Name (1–16 chars)</p>
+</div>
+<input
+type="text"
+id="player-name-input"
+class="name-input-box"
+maxlength="16"
+placeholder="مثال: ياسين"
+autocomplete="off"
+spellcheck="false"
+/>
+<p id="player-name-error" class="name-error is-hidden"></p>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn primary" id="btn-save-name">حفظ ومتابعة</button>
+<button type="button" class="modal-btn is-hidden" id="btn-cancel-name">إلغاء</button>
+</div>
+</div>
+</div>
+<div id="start-overlay" class="is-hidden">
+<div class="brand-header">
+<div class="brand-title-row">
+<div class="ya-hex-frame ya-hex-sm"><img class="js-brand-emblem" alt="YA" /></div>
+<h1 class="brand-title">سرعة الصحراء</h1>
+</div>
+<p class="brand-sub">حلبة الكثبان الذهبية • Desert Racer</p>
+<div class="player-greeting-bar">
+<span id="menu-player-greeting">أهلاً المتسابق</span>
+<span id="menu-player-title" class="hc g is-hidden"></span>
+<button type="button" class="btn-inline-edit" id="btn-change-name">تغيير الاسم</button>
+</div>
+</div>
+<div class="start-footer">
+<div class="menu-meta-row">
+<div class="paint-strip" id="paint-picker" role="group" aria-label="لون السيارة">
+<span class="paint-strip-label">لون السيارة:</span>
+</div>
+<div class="best-lap-pill" id="menu-best-lap">أفضل لفة: --:--.--</div>
+</div>
+<div class="menu-buttons">
+<button type="button" id="btn-start">إعداد السباق</button>
+<button type="button" id="btn-online">العب مع صحابك</button>
+<button type="button" class="menu-sec-btn" id="btn-open-garage">الجراج</button>
+<button type="button" class="menu-sec-btn" id="btn-open-achievements">إنجازاتي</button>
+<button type="button" class="menu-sec-btn" id="btn-open-settings">الإعدادات</button>
+<button type="button" class="menu-sec-btn" id="btn-open-howto">طريقة اللعب</button>
+</div>
+<div class="controls-hint">
+الأسهم / WASD للقيادة • Shift نيترو • Space انجراف • C الكاميرا • P إيقاف • R إعادة للمسار
+</div>
+<div class="dev-footer-credit">ياسين عادل المطوّر • Yassin Adel <span class="build-version" style="opacity:.6;font-size:.8em">• نسخة 6</span></div>
+</div>
+</div>
+<div id="setup-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card">
+<div class="modal-header-brand">
+<div class="ya-hex-frame ya-hex-sm"><img class="js-brand-emblem" alt="YA" /></div>
+<h2>إعداد السباق</h2>
+<p class="modal-sub-en">Race Setup — Laps Mode</p>
+</div>
+<div class="setting-row is-stacked" id="setup-track-row" style="padding:7px 10px;">
+<div class="setting-label">الحلبة</div>
+<div class="pill-group" id="setup-track-pills" role="group" aria-label="الحلبة" style="justify-content:flex-start;"></div>
+</div>
+<div class="setting-row" style="padding:6px 10px;">
+<div class="setting-label">نظام السباق</div>
+<div class="pill-group" role="group" aria-label="نظام السباق">
+<button type="button" class="q-btn is-selected" data-setup-mode="normal">عادي</button>
+<button type="button" class="q-btn" data-setup-mode="knockout">إقصاء</button>
+<button type="button" class="q-btn" data-setup-mode="timed">بالوقت</button>
+<button type="button" class="q-btn" data-setup-mode="cup">الكأس</button>
+</div>
+</div>
+<div class="cup-mode-hint is-hidden" id="setup-cup-hint">الكأس يحتاج حلبتين على الأقل</div>
+<div class="setting-row is-stacked is-hidden" id="setup-cup-tracks-row" style="padding:6px 10px;">
+<div class="setting-row-head">
+<div>
+<div class="setting-label">حلبات الكأس (٢–٣ بالترتيب)</div>
+<div class="setting-sub">رتّب الحلبات بالأسهم أو أضف/احذف</div>
+</div>
+</div>
+<div class="cup-order-list" id="setup-cup-selected"></div>
+<div class="cup-avail-pool is-hidden" id="setup-cup-available"></div>
+</div>
+<div class="setting-row" style="padding:6px 10px;">
+<div class="setting-label">اتجاه الحلبة</div>
+<div class="pill-group" role="group" aria-label="اتجاه الحلبة">
+<button type="button" class="q-btn is-selected" data-setup-direction="fwd">عادي</button>
+<button type="button" class="q-btn" data-setup-direction="rev">عكسي</button>
+</div>
+</div>
+<div class="setting-row" id="setup-laps-row">
+<div>
+<div class="setting-label">عدد اللفات</div>
+<div class="setting-sub">Laps</div>
+</div>
+<div class="pill-group" role="group" aria-label="عدد اللفات">
+<button type="button" class="q-btn" data-setup-laps="3">3</button>
+<button type="button" class="q-btn" data-setup-laps="5">5</button>
+<button type="button" class="q-btn" data-setup-laps="7">7</button>
+</div>
+</div>
+<div class="setting-row is-hidden" id="setup-ko-laps-note" style="padding:6px 10px;">
+<div class="setting-label">عدد اللفات</div>
+<div class="ko-laps-note">اللفات = عدد العربيات − 1</div>
+</div>
+<div class="setting-row is-hidden" id="setup-duration-row" style="padding:6px 10px;">
+<div class="setting-label">مدة السباق</div>
+<div class="pill-group" role="group" aria-label="مدة السباق">
+<button type="button" class="q-btn" data-setup-duration="1">١ د</button>
+<button type="button" class="q-btn" data-setup-duration="2">٢ د</button>
+<button type="button" class="q-btn is-selected" data-setup-duration="3">٣ د</button>
+<button type="button" class="q-btn" data-setup-duration="4">٤ د</button>
+<button type="button" class="q-btn" data-setup-duration="5">٥ د</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">الوقت</div>
+<div class="setting-sub">نهار / ليل</div>
+</div>
+<div class="pill-group" role="group" aria-label="الوقت">
+<button type="button" class="q-btn" data-time-of-day="day">نهار</button>
+<button type="button" class="q-btn" data-time-of-day="night">ليل</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">متسابقو الكمبيوتر</div>
+<div class="setting-sub" id="setup-ai-sub">COM1 – COM3</div>
+</div>
+<div class="pill-group" role="group" aria-label="متسابقو الكمبيوتر">
+<button type="button" class="q-btn" data-setup-ai="0">0</button>
+<button type="button" class="q-btn" data-setup-ai="1">1</button>
+<button type="button" class="q-btn" data-setup-ai="2">2</button>
+<button type="button" class="q-btn" data-setup-ai="3">3</button>
+<button type="button" class="q-btn" data-setup-ai="4">4</button>
+<button type="button" class="q-btn" data-setup-ai="5">5</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">مستوى الكمبيوتر</div>
+<div class="setting-sub">AI Difficulty</div>
+</div>
+<div class="pill-group" role="group" aria-label="مستوى الكمبيوتر">
+<button type="button" class="q-btn" data-setup-difficulty="easy">سهل</button>
+<button type="button" class="q-btn" data-setup-difficulty="medium">متوسط</button>
+<button type="button" class="q-btn" data-setup-difficulty="hard">صعب</button>
+</div>
+</div>
+<div class="setting-row is-stacked">
+<div class="setting-row-head">
+<div>
+<div class="setting-label">صوت المحرك</div>
+<div class="setting-sub">Engine Sound</div>
+</div>
+<button type="button" class="btn-listen js-engine-preview-btn">استمع 🔊</button>
+</div>
+<div class="pill-group" role="group" aria-label="صوت المحرك" style="justify-content:flex-start;">
+<button type="button" class="q-btn" data-engine-preset="v10">V10 حاد</button>
+<button type="button" class="q-btn" data-engine-preset="v12">V12 ناعم</button>
+<button type="button" class="q-btn" data-engine-preset="v8_turbo">V8 تيربو</button>
+<button type="button" class="q-btn" data-engine-preset="hybrid_ev">هجين كهربائي</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">طريقة التوجيه</div>
+<div class="setting-sub">Steering Method (Touch)</div>
+</div>
+<div class="pill-group" role="group" aria-label="طريقة التوجيه">
+<button type="button" class="q-btn" data-steer-mode="wheel">عجلة القيادة</button>
+<button type="button" class="q-btn" data-steer-mode="buttons">أزرار</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">بنزين تلقائي</div>
+<div class="setting-sub">Auto-Gas</div>
+</div>
+<button type="button" class="toggle-btn js-autoaccel-btn">غير مفعّل</button>
+</div>
+<div class="setting-row" style="padding:6px 10px;">
+<div class="setting-label">الشبح</div>
+<button type="button" class="toggle-btn is-on" id="setup-ghost-btn">مفعّل</button>
+</div>
+<div class="setting-row is-hidden" id="setup-commentator-voice-row">
+<div>
+<div class="setting-label">صوت المعلّق</div>
+<div class="setting-sub">نطق التعليقات بالعربي</div>
+</div>
+<button type="button" class="toggle-btn" id="setup-commentator-voice-btn">غير مفعّل</button>
+</div>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn primary" id="btn-setup-start">ابدأ السباق</button>
+<button type="button" class="modal-btn" id="btn-setup-back">رجوع</button>
+</div>
+</div>
+</div>
+<div id="hud" class="is-hidden">
+<div class="hud-top-bar">
+<div class="hud-race-panel">
+<div class="hud-pos-lap-row">
+<div class="hud-pos-box" id="hud-pos-box">
+<span class="hud-pos-label">المركز</span>
+<span id="hud-pos-val">4</span>
+<span class="hud-pos-total" id="hud-pos-total">/ 4</span>
+</div>
+<div class="hud-solo-badge is-hidden" id="hud-solo-badge">تجربة زمنية</div>
+<div class="hud-lap-box" id="hud-lap-box">
+<span class="hud-pos-label" id="hud-lap-label">اللفة</span>
+<span id="hud-lap-val">1 / 3</span>
+</div>
+</div>
+<div class="hud-timers">
+<div class="hud-timer-line is-hidden" id="hud-timed-dist">
+<span>المسافة</span>
+<strong id="hud-dist-val">0.00 كم</strong>
+</div>
+<div class="hud-timer-line">
+<span>الحالية</span>
+<strong id="hud-time-cur">00:00.00</strong>
+</div>
+<div class="hud-timer-line is-secondary">
+<span>السابقة</span>
+<strong id="hud-time-last">--:--.--</strong>
+</div>
+<div class="hud-timer-line is-secondary">
+<span>الأفضل</span>
+<strong id="hud-time-best">--:--.--</strong>
+</div>
+</div>
+<div id="hud-standings-list"></div>
+</div>
+<div class="hud-actions">
+<button type="button" class="hud-pill" id="btn-pause">إيقاف</button>
+<button type="button" class="hud-pill" id="btn-camera">الكاميرا: مطاردة</button>
+<button type="button" class="hud-pill" id="btn-reset">إعادة</button>
+<div class="hud-badge">الجودة: <span id="hud-quality-label">عالية</span></div>
+</div>
+</div>
+<div id="hud-h2-pills"><div id="hud-cup-badge" class="hp is-hidden"></div><div id="hud-reverse-badge" class="hp is-hidden">عكسي</div><div id="hud-rival-pill" class="hp is-hidden"></div><div id="hud-challenge-pill" class="hp is-hidden"></div><div id="hud-ko-danger" class="hp is-hidden" role="status" aria-live="polite">أنت الأخير!</div></div>
+<div id="hud-ghost-delta" aria-live="polite"></div>
+<div id="hud-countdown">3</div>
+<div id="hud-launch-cue" role="status" aria-live="polite"></div>
+<div id="hud-final-lap">اللفة الأخيرة!</div>
+<div id="hud-wrongway">اتجاه خاطئ!</div>
+<div id="hud-drift-badge">انجراف!</div>
+<div id="hud-commentator" role="status" aria-live="polite">
+<span class="commentator-tag">المعلّق</span>
+<span id="hud-commentator-text"></span>
+</div>
+<div class="hud-cluster">
+<div id="hud-draft-chip" aria-live="polite">سحب هوائي</div>
+<div class="hud-speed-row">
+<div class="speed-group">
+<span id="hud-speed-val">0</span>
+<span class="speed-unit">كم/س</span>
+</div>
+<div class="gear-box">
+<span class="gear-label">الغيار</span>
+<span id="hud-gear-val">1</span>
+</div>
+</div>
+<div class="bar-track" id="hud-rpm-track">
+<div id="hud-rpm-fill"></div>
+</div>
+<div class="nitro-row">
+<span class="nitro-tag">نيترو</span>
+<div id="hud-nitro-wrap">
+<div id="hud-nitro-fill"></div>
+</div>
+</div>
+</div>
+<div class="hud-minimap-wrap">
+<canvas id="minimap-canvas"></canvas>
+</div>
+</div>
+<div id="split-overlay" class="is-hidden"></div>
+<div id="pause-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card">
+<div class="modal-header-brand">
+<div class="ya-hex-frame ya-hex-sm"><img class="js-brand-emblem" alt="YA" /></div>
+<h2>إيقاف مؤقت</h2>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">طريقة التوجيه</div>
+<div class="setting-sub">تبديل سريع</div>
+</div>
+<div class="pill-group">
+<button type="button" class="q-btn" data-steer-mode="wheel">عجلة القيادة</button>
+<button type="button" class="q-btn" data-steer-mode="buttons">أزرار</button>
+</div>
+</div>
+<div class="setting-row js-orientation-setting">
+<div>
+<div class="setting-label">وضع الشاشة</div>
+<div class="setting-sub">تفضيل العرض</div>
+</div>
+<div class="pill-group" role="group" aria-label="وضع الشاشة">
+<button type="button" class="q-btn" data-orientation-pref="portrait">بالطول</button>
+<button type="button" class="q-btn" data-orientation-pref="landscape">بالعرض</button>
+</div>
+</div>
+<button type="button" class="modal-btn primary" id="btn-resume">متابعة السباق</button>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn" id="btn-restart-pause">إعادة السباق</button>
+<button type="button" class="modal-btn" id="btn-setup-pause">إعداد السباق</button>
+</div>
+<button type="button" class="modal-btn" id="btn-pause-settings">الإعدادات</button>
+<button type="button" class="modal-btn" id="btn-quit-menu">القائمة الرئيسية</button>
+<div class="credits-line">تطوير: ياسين عادل — Developed by Yassin Adel</div>
+</div>
+</div>
+<div id="settings-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card">
+<h2>الإعدادات</h2>
+<div class="setting-row">
+<div>
+<div class="setting-label">جودة الرسومات</div>
+<div class="setting-sub">توازن الأداء والمؤثرات</div>
+</div>
+<div class="pill-group" role="group" aria-label="جودة الرسومات">
+<button type="button" class="q-btn" data-quality="low">منخفضة</button>
+<button type="button" class="q-btn" data-quality="medium">متوسطة</button>
+<button type="button" class="q-btn" data-quality="high">عالية</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">الوقت</div>
+<div class="setting-sub">للسباق القادم (نهار / ليل)</div>
+</div>
+<div class="pill-group" role="group" aria-label="الوقت">
+<button type="button" class="q-btn" data-time-of-day="day">نهار</button>
+<button type="button" class="q-btn" data-time-of-day="night">ليل</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">مستوى الصوت</div>
+<div class="setting-sub">المحرك والصوت والمؤثرات</div>
+</div>
+<div class="vol-control">
+<input type="range" id="setting-volume" min="0" max="100" value="70" />
+<span class="slider-val" id="setting-volume-val">70%</span>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">كتم الصوت</div>
+<div class="setting-sub">إيقاف جميع الأصوات</div>
+</div>
+<button type="button" class="toggle-btn" id="setting-mute-btn">غير مفعّل</button>
+</div>
+<div class="setting-row is-stacked">
+<div class="setting-row-head">
+<div>
+<div class="setting-label">صوت المحرك</div>
+<div class="setting-sub">اختر النغمة المفضلة وجرّبها</div>
+</div>
+<button type="button" class="btn-listen js-engine-preview-btn">استمع 🔊</button>
+</div>
+<div class="pill-group" role="group" aria-label="صوت المحرك" style="justify-content:flex-start;">
+<button type="button" class="q-btn" data-engine-preset="v10">V10 حاد</button>
+<button type="button" class="q-btn" data-engine-preset="v12">V12 ناعم</button>
+<button type="button" class="q-btn" data-engine-preset="v8_turbo">V8 تيربو</button>
+<button type="button" class="q-btn" data-engine-preset="hybrid_ev">هجين كهربائي</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">مستوى صوت المحرك</div>
+<div class="setting-sub">توازن صوت المحرك مع صوت ياسين</div>
+</div>
+<div class="vol-control">
+<input type="range" id="setting-engine-volume" min="0" max="100" value="55" />
+<span class="slider-val" id="setting-engine-volume-val">55%</span>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">إظهار الأسماء فوق العربيات</div>
+<div class="setting-sub">المركز والاسم فوق كل سيارة</div>
+</div>
+<button type="button" class="toggle-btn is-on" id="setting-nametags-btn">مفعّل</button>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">صوت ياسين</div>
+<div class="setting-sub">جمل المعلّق المسجّلة أثناء السباق</div>
+</div>
+<button type="button" class="toggle-btn is-on" id="setting-yassin-voice-btn">مفعّل</button>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">طريقة التوجيه</div>
+<div class="setting-sub">عجلة القيادة أو الأزرار</div>
+</div>
+<div class="pill-group">
+<button type="button" class="q-btn" data-steer-mode="wheel">عجلة القيادة</button>
+<button type="button" class="q-btn" data-steer-mode="buttons">أزرار</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">حساسية عجلة القيادة</div>
+<div class="setting-sub">كل ما الرقم يكبر، لفّة أقل تكفي للدوران الكامل</div>
+</div>
+<div class="vol-control">
+<input type="range" id="setting-wheel-sens" min="1" max="10" step="1" value="5" />
+<span class="slider-val" id="setting-wheel-sens-val">5/10</span>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">بنزين تلقائي</div>
+<div class="setting-sub">للمس: وجّه وافرمل وانجرف فقط</div>
+</div>
+<button type="button" class="toggle-btn js-autoaccel-btn" id="setting-autoaccel-btn">غير مفعّل</button>
+</div>
+<div class="setting-row js-orientation-setting">
+<div>
+<div class="setting-label">وضع الشاشة</div>
+<div class="setting-sub">تفضيل اللعب بالطول أو بالعرض</div>
+</div>
+<div class="pill-group" role="group" aria-label="وضع الشاشة">
+<button type="button" class="q-btn" data-orientation-pref="portrait">بالطول</button>
+<button type="button" class="q-btn" data-orientation-pref="landscape">بالعرض</button>
+</div>
+</div>
+<div class="setting-row">
+<div>
+<div class="setting-label">الأرقام القياسية والشبح</div>
+<div class="setting-sub">يمسح الأوقات والشبح فقط</div>
+</div>
+<button type="button" class="toggle-btn btn-danger-inline" id="setting-clear-records-btn">امسح الأرقام</button>
+</div>
+<button type="button" class="modal-btn primary" id="btn-close-settings">إغلاق</button>
+</div>
+</div>
+<div id="howto-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card">
+<h2>طريقة اللعب</h2>
+<ul class="howto-list">
+<li><strong>لوحة المفاتيح:</strong> الأسهم أو WASD للتوجيه والبنزين والفرامل، <strong>Shift</strong> للنيترو، <strong>Space</strong> للانجراف، <strong>C</strong> لتبديل الكاميرا، <strong>R</strong> للعودة للمسار، <strong>P / Esc</strong> للإيقاف.</li>
+<li><strong>عجلة القيادة باللمس:</strong> اسحب أفقياً على الدريكسيون لتوجيه سلس ودقيق، أو بدّل للأزرار بضغطة واحدة من إعداد السباق أو قائمة الإيقاف.</li>
+<li><strong>شحن النيترو:</strong> يمتلئ خزان النيترو تلقائياً أثناء الانجراف وعند القيادة بسرعات عالية فوق ١٥٠ كم/س.</li>
+<li><strong>إعداد السباق:</strong> اختر عدد اللفات (٣ / ٥ / ٧) وعدد منافسي الكمبيوتر (٠ للتجربة الزمنية الفردية وحتى ٥ منافسين).</li>
+</ul>
+<button type="button" class="modal-btn primary" id="btn-close-howto">رجوع</button>
+</div>
+</div>
+<div id="results-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card results-card">
+<div class="results-headline-row">
+<div class="ya-hex-frame ya-hex-md"><img class="js-brand-emblem" alt="YA" /></div>
+<div>
+<h2 class="results-headline" id="results-headline">المركز الأول!</h2>
+<p class="results-sub is-hidden" id="results-track-name"></p>
+<p class="results-sub" id="results-best-note">أفضل لفة شخصية: --:--.--</p>
+<p class="results-sub is-hidden" id="results-race-best-note"></p>
+</div>
+</div>
+<p class="results-commentator is-hidden" id="results-commentator"></p>
+<div class="h2f is-hidden" id="results-podium"></div>
+<div class="h2f is-hidden" id="results-h2-summary"></div>
+<p class="h2e is-hidden" id="results-encouragement"></p>
+<table class="results-table">
+<thead>
+<tr>
+<th>المركز</th>
+<th>المتسابق</th>
+<th id="results-col-main">الزمن الكلي</th>
+<th>أفضل لفة</th>
+</tr>
+</thead>
+<tbody id="results-table-body"></tbody>
+</table>
+<button type="button" class="modal-btn is-hidden" id="btn-revenge-results">تحدّي الثأر ⚔️</button>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn primary" id="btn-restart-results">إعادة السباق</button>
+<button type="button" class="modal-btn" id="btn-setup-results">إعداد السباق</button>
+</div>
+<button type="button" class="modal-btn" id="btn-menu-results">القائمة الرئيسية</button>
+</div>
+</div>
+<div id="cup-standings-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card results-card">
+<div class="results-headline-row">
+<div class="ya-hex-frame ya-hex-md"><img class="js-brand-emblem" alt="YA" /></div>
+<div>
+<h2 class="results-headline" id="cup-headline">ترتيب الكأس</h2>
+<p class="results-sub" id="cup-subtitle"></p>
+<p class="results-sub is-hidden" id="cup-record-note"></p>
+</div>
+</div>
+<div class="h2f is-hidden" id="cup-podium"></div>
+<table class="results-table">
+<thead>
+<tr>
+<th>المركز</th>
+<th>المتسابق</th>
+<th>الفوز</th>
+<th>النقاط</th>
+</tr>
+</thead>
+<tbody id="cup-table-body"></tbody>
+</table>
+<button type="button" class="modal-btn primary" id="btn-cup-next">السباق التالي</button>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn" id="btn-cup-restart">إعادة السباق</button>
+<button type="button" class="modal-btn" id="btn-cup-exit">خروج من الكأس</button>
+</div>
+</div>
+</div>
+<div id="achievements-overlay" class="modal-backdrop is-hidden"><div class="modal-card results-card"><h2>إنجازاتي ★</h2><div class="as" id="ach-stats"></div><p class="results-sub" id="ach-rewards-note"></p><div class="ag" id="ach-badges-grid"></div><button type="button" class="modal-btn primary" id="btn-close-achievements">إغلاق</button></div></div>
+<div id="exit-confirm-overlay" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="exit-confirm-title">
+<div class="modal-card exit-confirm-card">
+<div class="modal-header-brand">
+<div class="ya-hex-frame ya-hex-sm"><img class="js-brand-emblem" alt="YA" /></div>
+<h2 id="exit-confirm-title">عايز تخرج من اللعبة؟</h2>
+</div>
+<p id="exit-confirm-note" class="exit-confirm-note is-hidden">اقفل التبويب للخروج</p>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn primary" id="btn-exit-cancel">لأ، كمّل</button>
+<button type="button" class="modal-btn danger" id="btn-exit-confirm">أيوه، اخرج</button>
+</div>
+</div>
+</div>
+<div id="online-reconnect-banner" class="is-hidden" role="status" aria-live="polite">بنحاول نرجّعك…</div>
+<div id="online-toast" class="is-hidden" role="status" aria-live="polite"></div>
+<div id="quality-toast" class="is-hidden" role="status" aria-live="polite"></div>
+<div id="online-entry-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card">
+<div class="modal-header-brand">
+<div class="ya-hex-frame ya-hex-sm"><img class="js-brand-emblem" alt="YA" /></div>
+<h2>العب مع صحابك</h2>
+</div>
+<label class="setting-label" for="online-name-input">اسمك في السباق</label>
+<input type="text" id="online-name-input" class="name-input-box" maxlength="16" placeholder="مثال: ياسين" autocomplete="off" spellcheck="false" />
+<button type="button" class="modal-btn primary" id="btn-online-create">اعمل غرفة</button>
+<div class="online-divider">أو ادخل بكود</div>
+<div class="online-join-row">
+<input type="text" id="online-code-input" class="code-input-box" placeholder="ABCDE" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off" inputmode="text" dir="ltr" lang="en" />
+<button type="button" class="modal-btn primary" id="btn-online-join">ادخل الغرفة</button>
+</div>
+<p id="online-entry-error" class="name-error is-hidden"></p>
+<button type="button" class="modal-btn" id="btn-online-entry-back">رجوع</button>
+</div>
+</div>
+<div id="online-lobby-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card">
+<div class="lobby-code-bar">
+<div>
+<div class="setting-sub">كود الغرفة</div>
+<div id="lobby-room-code">-----</div>
+</div>
+<button type="button" class="btn-listen" id="btn-lobby-share">شارك الرابط</button>
+</div>
+<div id="lobby-players-list" class="lobby-players-list"></div>
+<div id="lobby-host-setup">
+<div class="setting-row is-stacked">
+<div class="setting-label">عدد اللفات</div>
+<div class="pill-group lobby-laps-group" style="justify-content:flex-start;">
+<button type="button" class="q-btn" data-lobby-laps="1">1</button>
+<button type="button" class="q-btn" data-lobby-laps="2">2</button>
+<button type="button" class="q-btn" data-lobby-laps="3">3</button>
+<button type="button" class="q-btn" data-lobby-laps="4">4</button>
+<button type="button" class="q-btn" data-lobby-laps="5">5</button>
+<button type="button" class="q-btn" data-lobby-laps="6">6</button>
+<button type="button" class="q-btn" data-lobby-laps="7">7</button>
+<button type="button" class="q-btn" data-lobby-laps="8">8</button>
+<button type="button" class="q-btn" data-lobby-laps="9">9</button>
+</div>
+</div>
+<div class="setting-row" style="margin-top:8px;">
+<div class="setting-label">كمبيوتر</div>
+<div class="pill-group">
+<button type="button" class="q-btn" data-lobby-ai="0">0</button>
+<button type="button" class="q-btn" data-lobby-ai="1">1</button>
+<button type="button" class="q-btn" data-lobby-ai="2">2</button>
+<button type="button" class="q-btn" data-lobby-ai="3">3</button>
+<button type="button" class="q-btn" data-lobby-ai="4">4</button>
+<button type="button" class="q-btn" data-lobby-ai="5">5</button>
+</div>
+</div>
+<div class="setting-row" style="margin-top:8px;">
+<div class="setting-label">الوقت</div>
+<div class="pill-group">
+<button type="button" class="q-btn" data-lobby-tod="day">نهار</button>
+<button type="button" class="q-btn" data-lobby-tod="night">ليل</button>
+</div>
+</div>
+</div>
+<div id="lobby-guest-setup" class="lobby-guest-box is-hidden">
+<div id="lobby-guest-summary" class="setting-label">اللفات: 3 • كمبيوتر: 3 • الوقت: نهار</div>
+<div class="lobby-waiting-note">مستنيين صاحب الغرفة يبدأ…</div>
+</div>
+<div class="setting-row" id="lobby-split-row">
+<div>
+<div class="setting-label">شاشة مقسومة</div>
+<div class="setting-sub">عرض كل اللاعبين (٢–٤)</div>
+</div>
+<button type="button" class="toggle-btn js-split-toggle-btn is-on" id="btn-lobby-split-toggle">مفعّل</button>
+</div>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn primary" id="btn-lobby-start">ابدأ السباق</button>
+<button type="button" class="modal-btn" id="btn-lobby-leave">اخرج</button>
+</div>
+</div>
+</div>
+<div id="online-waiting-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card online-compact-card online-waiting-card">
+<div class="online-waiting-info">
+<h2>خلصت السباق! 🏁</h2>
+<div id="online-waiting-time" class="setting-label">00:00.00</div>
+<div class="lobby-waiting-note">مستنيين الباقي…</div>
+</div>
+<div class="online-waiting-actions">
+<button type="button" class="toggle-btn js-split-toggle-btn is-on" id="btn-waiting-split-toggle">شاشة مقسومة: مفعّل</button>
+<button type="button" class="modal-btn" id="btn-online-waiting-leave">اخرج</button>
+</div>
+</div>
+</div>
+<div id="online-results-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card results-card">
+<div class="results-headline-row">
+<div class="ya-hex-frame ya-hex-md"><img class="js-brand-emblem" alt="YA" /></div>
+<div>
+<h2 class="results-headline" id="online-results-headline">المركز الأول!</h2>
+<p class="results-sub" id="online-results-guest-note">مستنيين صاحب الغرفة يرجّعنا للغرفة…</p>
+</div>
+</div>
+<p class="results-commentator is-hidden" id="online-results-commentator"></p>
+<div class="h2f is-hidden" id="online-results-podium"></div>
+<table class="results-table">
+<thead>
+<tr>
+<th>المركز</th>
+<th>المتسابق</th>
+<th>الزمن</th>
+</tr>
+</thead>
+<tbody id="online-results-body"></tbody>
+</table>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn primary" id="btn-online-rematch">سباق تاني</button>
+<button type="button" class="modal-btn" id="btn-online-results-leave">اخرج</button>
+</div>
+</div>
+</div>
+<div id="online-pause-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card online-compact-card">
+<h2>السباق شغّال أونلاين</h2>
+<div class="setting-sub">السباق مستمر وعربيتك بتهدّي لوحدها</div>
+<div class="setting-row" id="online-pause-split-row">
+<div>
+<div class="setting-label">شاشة مقسومة</div>
+<div class="setting-sub">عرض باقي اللاعبين</div>
+</div>
+<button type="button" class="toggle-btn js-split-toggle-btn is-on" id="btn-pause-split-toggle">مفعّل</button>
+</div>
+<div class="modal-actions-row">
+<button type="button" class="modal-btn primary" id="btn-online-resume">كمّل</button>
+<button type="button" class="modal-btn danger" id="btn-online-pause-leave">اخرج</button>
+</div>
+</div>
+</div>
+<div id="online-error-overlay" class="modal-backdrop is-hidden">
+<div class="modal-card online-compact-card">
+<h2 id="online-error-text">الاتصال اتقطع</h2>
+<button type="button" class="modal-btn primary" id="btn-online-error-menu">ارجع للقائمة</button>
+</div>
+</div>
+<div id="touch-controls" class="is-hidden">
+<div id="wheel-capture-zone" aria-label="عجلة القيادة">
+<canvas id="steering-wheel-canvas"></canvas>
+</div>
+<div class="touch-legacy-arrows">
+<button type="button" class="t-btn" data-control="left" aria-label="يسار">◀</button>
+<button type="button" class="t-btn" data-control="right" aria-label="يمين">▶</button>
+</div>
+<div class="touch-zone-right">
+<div class="touch-col">
+<div class="auto-accel-badge">بنزين تلقائي</div>
+<button type="button" class="t-btn t-btn-nitro" data-control="nitro">نيترو</button>
+<button type="button" class="t-btn t-btn-drift" data-control="handbrake">انجراف</button>
+</div>
+<div class="touch-pedals-row">
+<button type="button" class="t-btn t-btn-brake" data-control="brake">فرامل</button>
+<button type="button" class="t-btn t-btn-gas" data-control="gas">بنزين</button>
+</div>
+</div>
+</div>
+<script>
+(function(){var GAME_URL="./game.00da167c.js";var EXPECTED_BYTES=1517788;var textEl,progEl,fillEl,slowEl,retryBtn,urlApi,supportsStream,loader;var failedState=false;function runGameLoader(opts){opts=opts||{};var url=typeof opts.url==="string"?opts.url:"";var expectedBytes=typeof opts.expectedBytes==="number"&&opts.expectedBytes>0?opts.expectedBytes:0;var stallSchedule=opts.stallSchedule&&opts.stallSchedule.length?opts.stallSchedule:typeof opts.stallMs==="number"&&opts.stallMs>0?[opts.stallMs]:[8e3,15e3,25e3];var slowNoteMs=typeof opts.slowNoteMs==="number"&&opts.slowNoteMs>0?opts.slowNoteMs:12e3;var backoffs=opts.backoffs&&opts.backoffs.length?opts.backoffs:[1e3,3e3];var maxAttempts=1+backoffs.length;var fetchFn=opts.fetch;var AbortCtor=opts.AbortController;var BlobCtor=opts.Blob;var createObjUrl=opts.createObjectURL;var revokeObjUrl=opts.revokeObjectURL;var injectScript2=opts.injectScript;var isStarted=typeof opts.isStarted==="function"?opts.isStarted:null;var setT=opts.setTimeout||setTimeout;var clearT=opts.clearTimeout||clearTimeout;var onProgress=typeof opts.onProgress==="function"?opts.onProgress:null;var onDownloaded=typeof opts.onDownloaded==="function"?opts.onDownloaded:null;var onSlow=typeof opts.onSlow==="function"?opts.onSlow:null;var onFail=typeof opts.onFail==="function"?opts.onFail:null;var onNotFound=typeof opts.onNotFound==="function"?opts.onNotFound:null;var onDone=typeof opts.onDone==="function"?opts.onDone:null;var onAbort=typeof opts.onAbort==="function"?opts.onAbort:null;var onRestart=typeof opts.onRestart==="function"?opts.onRestart:null;var onFallback=typeof opts.onFallback==="function"?opts.onFallback:null;var canStream=opts.supportsStream!==false&&typeof fetchFn==="function"&&typeof BlobCtor==="function"&&typeof createObjUrl==="function";var activeToken=0;var stallTimer=null;var backoffTimer=null;var slowTimer=null;var activeAc=null;var activeReader=null;var activeBlobCleanup=null;var activeBlobRevoke=null;var activeFallbackCleanup=null;var injected=false;var blobFallbackUsed=false;var state={progress:0,done:false,notFound:false,aborted:false,abort:abortAll,retry:restart};function getStallMs(attemptNum){var idx=attemptNum-1;if(idx<0)idx=0;if(idx>=stallSchedule.length)idx=stallSchedule.length-1;var v=stallSchedule[idx];return typeof v==="number"&&v>0?v:8e3}function clearStall(){if(stallTimer!==null){clearT(stallTimer);stallTimer=null}}function clearBackoff(){if(backoffTimer!==null){clearT(backoffTimer);backoffTimer=null}}function clearSlow(){if(slowTimer!==null){clearT(slowTimer);slowTimer=null}}function cleanupActiveFetch(){clearStall();var r=activeReader;activeReader=null;if(r&&typeof r.cancel==="function"){try{var cp=r.cancel();if(cp&&typeof cp["catch"]==="function")cp["catch"](function(){})}catch(_e){}}var ac=activeAc;activeAc=null;if(ac&&typeof ac.abort==="function"){try{ac.abort()}catch(_e2){}}}function cleanupBlobScript(){var fn=activeBlobCleanup;activeBlobCleanup=null;if(typeof fn==="function"){try{fn()}catch(_e){}}var rv=activeBlobRevoke;activeBlobRevoke=null;if(typeof rv==="function"){try{rv()}catch(_e2){}}}function cleanupFallbackScript(){var fn=activeFallbackCleanup;activeFallbackCleanup=null;if(typeof fn==="function"){try{fn()}catch(_e){}}}function abortAll(){if(state.aborted)return;state.aborted=true;activeToken++;clearBackoff();clearSlow();cleanupActiveFetch();cleanupBlobScript();cleanupFallbackScript();if(onAbort)onAbort()}function reportProgress(pct,received){if(onProgress)onProgress(pct,received,expectedBytes,state.progress)}function failSession(reason,status){clearStall();clearBackoff();clearSlow();if(state.aborted||state.done)return;if(onFail)onFail(reason,status||0)}function handleRetryableFailure(attemptNum,reason,status,slowSessionToken){if(state.aborted||state.done)return;if(attemptNum<maxAttempts){var delay=backoffs[attemptNum-1];if(typeof delay!=="number"||delay<0)delay=1e3;clearBackoff();backoffTimer=setT(function(){backoffTimer=null;if(state.aborted||state.done)return;if(canStream){attemptDownload(attemptNum+1,true,slowSessionToken)}else{startFallbackScript(attemptNum+1,slowSessionToken)}},delay)}else{failSession(reason,status)}}function injectBlobScript(chunks,attemptNum,slowSessionToken){if(state.aborted||state.done||injected)return;if(typeof injectScript2!=="function"){failSession("script_error",0);return}injected=true;var blob;var blobUrl;try{blob=new BlobCtor(chunks,{type:"text/javascript"});blobUrl=createObjUrl(blob)}catch(_e){injected=false;if(!blobFallbackUsed){blobFallbackUsed=true;startFallbackScript(attemptNum,slowSessionToken)}else{failSession("script_error",0)}return}var revoked=false;function revokeOnce(){if(revoked)return;revoked=true;if(activeBlobRevoke===revokeOnce)activeBlobRevoke=null;if(typeof revokeObjUrl==="function"){try{revokeObjUrl(blobUrl)}catch(_e2){}}}activeBlobRevoke=revokeOnce;var token=activeToken;var settled=false;var cleanup=injectScript2(blobUrl,function(){if(settled||token!==activeToken)return;settled=true;revokeOnce();if(state.aborted||state.done){activeBlobCleanup=null;return}if(isStarted&&!isStarted()){cleanupBlobScript();injected=false;handleRetryableFailure(attemptNum,"not_started",0,slowSessionToken);return}activeBlobCleanup=null;clearSlow();state.done=true;if(onDone)onDone()},function(){if(settled||token!==activeToken)return;settled=true;cleanupBlobScript();injected=false;if(state.aborted||state.done)return;if(!blobFallbackUsed){blobFallbackUsed=true;startFallbackScript(attemptNum,slowSessionToken)}else{failSession("script_error",0)}});if(!settled&&typeof cleanup==="function"){activeBlobCleanup=cleanup}}function startFallbackScript(attemptNum,slowSessionToken){if(state.aborted||state.done)return;if(typeof attemptNum!=="number"||attemptNum<1)attemptNum=1;if(attemptNum>1||!canStream){state.progress=0}if(onFallback)onFallback();if(typeof injectScript2!=="function"){failSession("script_error",0);return}cleanupFallbackScript();var token=++activeToken;var settled=false;var cleanup=injectScript2(url,function(){if(settled||token!==activeToken||state.aborted||state.done)return;settled=true;if(isStarted&&!isStarted()){cleanupFallbackScript();injected=false;handleRetryableFailure(attemptNum,"not_started",0,slowSessionToken);return}clearSlow();activeFallbackCleanup=null;state.done=true;if(onDone)onDone()},function(){if(settled||token!==activeToken||state.aborted||state.done)return;settled=true;cleanupFallbackScript();failSession("script_error",0)});if(!settled&&typeof cleanup==="function"){activeFallbackCleanup=cleanup}}function armStall(token,attemptNum,slowSessionToken){clearStall();stallTimer=setT(function(){stallTimer=null;if(token!==activeToken||state.aborted||state.done)return;activeToken++;cleanupActiveFetch();handleRetryableFailure(attemptNum,"stall",0,slowSessionToken)},getStallMs(attemptNum))}function attemptDownload(attemptNum,forceReload,slowSessionToken){if(state.aborted||state.done)return;cleanupActiveFetch();state.progress=0;var token=++activeToken;var ac=typeof AbortCtor==="function"?new AbortCtor:null;activeAc=ac;var fetchOpts={};if(attemptNum>1||forceReload){fetchOpts.cache="reload"}if(ac&&ac.signal){fetchOpts.signal=ac.signal}armStall(token,attemptNum,slowSessionToken);var fetchPromise;try{fetchPromise=fetchFn(url,fetchOpts)}catch(_e){if(token!==activeToken||state.aborted||state.done)return;cleanupActiveFetch();handleRetryableFailure(attemptNum,"network",0,slowSessionToken);return}if(!fetchPromise||typeof fetchPromise.then!=="function"){cleanupActiveFetch();handleRetryableFailure(attemptNum,"network",0,slowSessionToken);return}fetchPromise.then(function(res){if(token!==activeToken||state.aborted||state.done)return;if(!res){cleanupActiveFetch();handleRetryableFailure(attemptNum,"network",0,slowSessionToken);return}if(res.status===404||res.status===410){cleanupActiveFetch();clearSlow();state.notFound=true;if(onNotFound)onNotFound(res.status);if(!state.aborted){failSession("not_found",res.status)}return}if(!res.ok){var statusCode=typeof res.status==="number"?res.status:0;cleanupActiveFetch();handleRetryableFailure(attemptNum,"http",statusCode,slowSessionToken);return}if(!res.body||typeof res.body.getReader!=="function"){cleanupActiveFetch();startFallbackScript(attemptNum,slowSessionToken);return}armStall(token,attemptNum,slowSessionToken);var reader;try{reader=res.body.getReader()}catch(_eReader){cleanupActiveFetch();startFallbackScript(attemptNum,slowSessionToken);return}activeReader=reader;var chunks=[];var received=0;state.progress=0;reportProgress(0,0);function pump(){if(token!==activeToken||state.aborted||state.done)return;var readPromise;try{readPromise=reader.read()}catch(_eRead){cleanupActiveFetch();handleRetryableFailure(attemptNum,"network",0,slowSessionToken);return}readPromise.then(function(step){if(token!==activeToken||state.aborted||state.done)return;if(step&&step.done){clearStall();activeReader=null;activeAc=null;if(received===0){handleRetryableFailure(attemptNum,"empty",0,slowSessionToken);return}state.progress=1;if(onDownloaded)onDownloaded(received,expectedBytes);injectBlobScript(chunks,attemptNum,slowSessionToken);return}if(step&&step.value){var chunk=step.value;var len=chunk.byteLength!==void 0?chunk.byteLength:chunk.length||0;if(len>0){armStall(token,attemptNum,slowSessionToken);chunks.push(chunk);received+=len;var frac=expectedBytes>0?received/expectedBytes:0;if(frac<0)frac=0;state.progress=frac>1?1:frac;var pct=Math.floor(frac*100);if(pct>99)pct=99;if(pct<0)pct=0;reportProgress(pct,received)}}pump()},function(){if(token!==activeToken||state.aborted||state.done)return;cleanupActiveFetch();handleRetryableFailure(attemptNum,"network",0,slowSessionToken)})}pump()},function(){if(token!==activeToken||state.aborted||state.done)return;cleanupActiveFetch();handleRetryableFailure(attemptNum,"network",0,slowSessionToken)})}var slowSessionId=0;function startSlowWatchdog(){clearSlow();var sid=++slowSessionId;slowTimer=setT(function(){slowTimer=null;if(state.aborted||state.done||sid!==slowSessionId)return;if(onSlow)onSlow()},slowNoteMs);return sid}function startSession(forceReload){if(state.aborted||state.done)return;clearBackoff();cleanupActiveFetch();cleanupBlobScript();cleanupFallbackScript();state.progress=0;state.notFound=false;blobFallbackUsed=false;var sid=startSlowWatchdog();if(canStream){attemptDownload(1,!!forceReload,sid)}else{startFallbackScript(1,sid)}}function restart(){if(state.aborted||state.done)return;injected=false;if(onRestart)onRestart();startSession(true)}startSession(false);return state}function setBar(pct){if(progEl)progEl.classList.remove("is-hidden");if(textEl)textEl.textContent="\u062C\u0627\u0631\u064A \u0627\u0644\u062A\u062D\u0645\u064A\u0644 "+pct+"%";if(fillEl)fillEl.style.width=pct+"%"}function detachOnline(){if(typeof window.removeEventListener==="function"){window.removeEventListener("online",onOnline)}}function onOnline(){if(!failedState)return;failedState=false;detachOnline();if(loader&&!loader.done&&!loader.aborted){loader.retry()}}function resetUi(){failedState=false;detachOnline();if(retryBtn)retryBtn.classList.add("is-hidden");if(slowEl)slowEl.classList.add("is-hidden");if(supportsStream){setBar(0)}else{if(progEl)progEl.classList.add("is-hidden");if(textEl)textEl.textContent="\u062C\u0627\u0631\u064A \u062A\u062C\u0647\u064A\u0632 \u0627\u0644\u062D\u0644\u0628\u0629..."}}function injectScript(srcUrl,onLoad,onError){var cancelled=false,s=null;var t=setTimeout(function(){t=null;if(cancelled)return;s=document.createElement("script");s.src=srcUrl;s.async=false;s.onload=onLoad;s.onerror=onError;var host=document.body||document.head||document.documentElement;host.appendChild(s)},0);return function(){cancelled=true;if(t!==null){clearTimeout(t);t=null}try{if(s&&s.parentNode)s.parentNode.removeChild(s)}catch(e){}}}try{if(window.__drReloading)return;textEl=document.querySelector&&document.querySelector("#loading-overlay .loading-text");progEl=document.getElementById&&document.getElementById("loading-progress");fillEl=document.getElementById&&document.getElementById("loading-progress-fill");slowEl=document.getElementById&&document.getElementById("loading-slow-note");retryBtn=document.getElementById&&document.getElementById("loading-retry-btn");urlApi=window.URL||window.webkitURL;supportsStream=typeof window.fetch==="function"&&typeof window.ReadableStream!=="undefined"&&typeof window.Blob==="function"&&!!(urlApi&&typeof urlApi.createObjectURL==="function");if(supportsStream)setBar(0);loader=runGameLoader({url:GAME_URL,expectedBytes:EXPECTED_BYTES,fetch:typeof window.fetch==="function"?function(u,o){return window.fetch(u,o)}:null,AbortController:typeof window.AbortController==="function"?window.AbortController:null,Blob:typeof window.Blob==="function"?window.Blob:null,createObjectURL:urlApi&&typeof urlApi.createObjectURL==="function"?function(b){return urlApi.createObjectURL(b)}:null,revokeObjectURL:urlApi&&typeof urlApi.revokeObjectURL==="function"?function(u){urlApi.revokeObjectURL(u)}:null,supportsStream:supportsStream,injectScript:injectScript,isStarted:function(){return!!window.__drGameStarted},onProgress:function(pct){setBar(pct)},onDownloaded:function(){if(fillEl)fillEl.style.width="100%";if(textEl)textEl.textContent="\u062C\u0627\u0631\u064A \u062A\u062C\u0647\u064A\u0632 \u0627\u0644\u062D\u0644\u0628\u0629..."},onSlow:function(){if(slowEl)slowEl.classList.remove("is-hidden")},onNotFound:function(){if(typeof window.__drOnGame404==="function")window.__drOnGame404()},onFail:function(){failedState=true;if(progEl)progEl.classList.add("is-hidden");if(slowEl)slowEl.classList.add("is-hidden");if(textEl)textEl.textContent="\u0627\u0644\u062A\u062D\u0645\u064A\u0644 \u0648\u0642\u0641\u2026 \u0627\u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0646\u062A";if(retryBtn)retryBtn.classList.remove("is-hidden");detachOnline();if(typeof window.addEventListener==="function"){window.addEventListener("online",onOnline)}},onDone:function(){failedState=false;detachOnline()},onAbort:function(){failedState=false;detachOnline()},onFallback:function(){if(progEl)progEl.classList.add("is-hidden");if(textEl)textEl.textContent="\u062C\u0627\u0631\u064A \u062A\u062C\u0647\u064A\u0632 \u0627\u0644\u062D\u0644\u0628\u0629..."},onRestart:resetUi});window.__drLoader=loader;if(retryBtn&&typeof retryBtn.addEventListener==="function"){retryBtn.addEventListener("click",function(){loader.retry()})}}catch(e){}})();
+</script>
+</body>
+</html>
